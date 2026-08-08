@@ -24,6 +24,44 @@ func Register(f *fiber.App, c *app.Container) {
 	registerFolder(api, c, auth)
 	registerFile(api, c, auth)
 	registerFlashcard(api, c, auth)
+	registerCollab(api, c, auth)
+	registerPDF(api, c, auth)
+}
+
+func registerPDF(api fiber.Router, c *app.Container, auth fiber.Handler) {
+	h := c.Handlers.PDF
+
+	api.Post("/pdf/inspect", auth, h.Inspect)
+	api.Post("/pdf/generate", auth, h.Generate)
+	api.Post("/pdf/retry", auth, h.Retry)
+}
+
+func registerCollab(api fiber.Router, c *app.Container, auth fiber.Handler) {
+	h := c.Handlers.Collab
+
+	api.Get("/workspace/:workspaceId/members", auth, h.Members)
+	api.Post("/workspace/:workspaceId/members", auth, h.AddMember)
+	api.Delete("/workspace/:workspaceId/members", auth, h.RemoveMember)
+	api.Get("/workspace/:workspaceId/stats", auth, h.WorkspaceStats)
+	api.Get("/folder/:folderId/stats", auth, h.FolderStats)
+
+	api.Post("/workspace/invitations", auth, h.CreateInvitation)
+	api.Get("/workspace/invitations", auth, h.ListInvitations)
+	api.Patch("/workspace/invitations/:invitationId", auth, h.RespondInvitation)
+
+	api.Get("/notifications", auth, h.Notifications)
+	api.Patch("/notifications/:notificationId", auth, h.ReadNotification)
+
+	api.Get("/search", auth, h.Search)
+	api.Get("/user/search", auth, h.SearchUsers)
+	api.Get("/get-user", h.GetUser)
+	api.Get("/check-user-have-created-workspace", h.UserWorkspaces)
+	api.Get("/user/last-studied", auth, h.GetLastStudied)
+	api.Patch("/user/last-studied", auth, h.SetLastStudied)
+	api.Delete("/user/:userId", auth, h.DeleteAccount)
+
+	api.Post("/send-feedback", auth, h.Feedback)
+	api.Post("/upload/image", auth, h.UploadImage)
 }
 
 func registerFlashcard(api fiber.Router, c *app.Container, auth fiber.Handler) {

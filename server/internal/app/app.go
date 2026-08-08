@@ -11,9 +11,11 @@ import (
 	"live_server/internal/pkg/cloudinary"
 	"live_server/internal/pkg/gemini"
 	"live_server/internal/pkg/mailer"
+	"live_server/internal/pkg/pdf"
 	"live_server/internal/pkg/token"
 	"live_server/internal/repository"
 	"live_server/internal/service"
+	"live_server/internal/worker"
 	"live_server/internal/ws"
 
 	"github.com/gofiber/fiber/v3"
@@ -60,6 +62,11 @@ type Services struct {
 	File      *service.FileService
 	Usage     *service.UsageService
 	Flashcard *service.FlashcardService
+	Collab    *service.CollabService
+	Search    *service.SearchService
+	Stats     *service.StatsService
+	User      *service.UserService
+	PDF       *service.PDFService
 }
 
 type Handlers struct {
@@ -69,6 +76,8 @@ type Handlers struct {
 	Folder    *handler.FolderHandler
 	File      *handler.FileHandler
 	Flashcard *handler.FlashcardHandler
+	Collab    *handler.CollabHandler
+	PDF       *handler.PDFHandler
 	Socket    *handler.WebSocketHandler
 }
 
@@ -103,6 +112,14 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger) (*Container,
 	mail := mailer.New(cfg.SMTPHost, cfg.SMTPPort, cfg.SMTPUser, cfg.SMTPPass, cfg.MailFrom, cfg.OwnerEmail, log)
 	media := cloudinary.New(cfg.CloudinaryCloudName, cfg.CloudinaryAPIKey, cfg.CloudinaryAPISecret, cfg.CloudinaryPreset)
 	hub := ws.NewHub(log)
+	extractor := pdf.NewExtractor(cfg.PythonBin, cfg.PDFExtractor, cfg.PDFPagesPerRun)
+
+	var enqueuer *worker.Enqueuer
+	if opt, err := worker.RedisOptions(cfg.RedisURL); err == nil {
+		enqueuer = worker.NewEnqueuer(opt)
+	} else {
+		log.Warn("pdf queue disabled: invalid REDIS_URL", slog.String("error", err.Error()))
+	}
 
 	guard := service.NewGuard(repos.Workspaces)
 	activity := service.NewActivityService(repos.Activity, hub, log)
@@ -135,6 +152,11 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger) (*Container,
 			Folders:    repos.Folders,
 			Workspaces: repos.Workspaces,
 		}, guard, usage, activity, ai, hub, log, cfg.FlashcardUseMock),
+		Collab: service.NewCollabService(repos.Workspaces, repos.Users, repos.Invitations, repos.Notify, guard, activity, hub, log),
+		Search: service.NewSearchService(repos.Workspaces, repos.Folders, repos.Files),
+		Stats:  service.NewStatsService(repos.Files, repos.Folders, repos.Sets, repos.Flashcards, repos.Progress, guard),
+		User:   service.NewUserService(repos.Users, repos.Workspaces, repos.Folders, repos.Files, repos.Images, repos.Feedback, media, mail, log),
+		PDF:    service.NewPDFService(repos.Folders, repos.Workspaces, repos.Files, guard, media, enqueuer, extractor, log),
 	}
 
 	handlers := &Handlers{
@@ -144,6 +166,8 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger) (*Container,
 		Folder:    handler.NewFolderHandler(services.Folder),
 		File:      handler.NewFileHandler(services.File),
 		Flashcard: handler.NewFlashcardHandler(services.Flashcard, usage),
+		Collab:    handler.NewCollabHandler(services.Collab, services.Search, services.Stats, services.User, media),
+		PDF:       handler.NewPDFHandler(services.PDF),
 		Socket:    handler.NewWebSocketHandler(hub, cfg),
 	}
 
