@@ -25,9 +25,8 @@ type Config struct {
 	CookieSecure  bool
 	InternalToken string
 
-	AppURL         string
-	APIURL         string
-	AllowedOrigins []string
+	AppURL string
+	APIURL string
 
 	GithubID     string
 	GithubSecret string
@@ -49,7 +48,6 @@ type Config struct {
 	GeminiAPIKey string
 	GeminiModel  string
 
-	RateLimiterURL   string
 	FlashcardUseMock bool
 
 	PythonBin      string
@@ -98,15 +96,12 @@ func Load() (*Config, error) {
 		GeminiAPIKey: env("GEMINI_API_KEY", ""),
 		GeminiModel:  env("GEMINI_MODEL", "gemini-2.5-flash"),
 
-		RateLimiterURL:   env("RATE_LIMITER_URL", ""),
 		FlashcardUseMock: boolean("FLASHCARD_USE_MOCK", false),
 
 		PythonBin:      env("PYTHON_BIN", "python3"),
 		PDFExtractor:   env("PDF_EXTRACTOR", "scripts/pdf_extractor.py"),
 		PDFPagesPerRun: integer("PDF_PAGES_PER_RUN", 20),
 	}
-
-	c.AllowedOrigins = list("ALLOWED_ORIGINS", []string{c.AppURL})
 
 	if err := c.validate(); err != nil {
 		return nil, err

@@ -1,0 +1,18 @@
+// StudySprout dev layout
+// Left pane  → Go API server  (task server)
+// Right pane → asynq worker   (task worker)
+
+layout {
+    tab name="StudySprout" {
+        pane split_direction="vertical" {
+            pane name="api" command="task" {
+                args "server"
+                cwd "/run/media/rana/DEV/code/Project/real_time_colabes"
+            }
+            pane name="worker" command="task" {
+                args "worker"
+                cwd "/run/media/rana/DEV/code/Project/real_time_colabes"
+            }
+        }
+    }
+}

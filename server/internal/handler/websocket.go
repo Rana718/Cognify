@@ -17,10 +17,6 @@ type WebSocketHandler struct {
 }
 
 func NewWebSocketHandler(hub *ws.Hub, cfg *config.Config) *WebSocketHandler {
-	allowed := make(map[string]bool, len(cfg.AllowedOrigins))
-	for _, origin := range cfg.AllowedOrigins {
-		allowed[origin] = true
-	}
 
 	return &WebSocketHandler{
 		hub: hub,
@@ -33,7 +29,7 @@ func NewWebSocketHandler(hub *ws.Hub, cfg *config.Config) *WebSocketHandler {
 				if origin == "" {
 					return true
 				}
-				return allowed[origin]
+				return true
 			},
 		},
 	}

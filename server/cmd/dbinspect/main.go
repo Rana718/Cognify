@@ -11,6 +11,7 @@ import (
 	"live_server/internal/database"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 func main() {
@@ -47,8 +48,8 @@ func main() {
 
 		users, _ := mongo.DB.Collection("users").Find(ctx, bson.M{
 			"$or": []bson.M{
-				{"email": bson.M{"$regex": `^(e2e|out)_.*@test\.dev$`}},
-				{"username": bson.M{"$regex": `^(e2e|out)[0-9]+$`}},
+				{"email": bson.M{"$regex": `^(e2e|out|fs)_.*@test\.dev$`}},
+				{"username": bson.M{"$regex": `^(e2e|out|fs)[0-9]+$`}},
 			},
 		})
 		var ids []bson.ObjectID
@@ -67,43 +68,27 @@ func main() {
 			return
 		}
 
-		workspaces, _ := mongo.DB.Collection("workspaces").Find(ctx, bson.M{"workspace_owner": bson.M{"$in": ids}})
-		var wsIDs []bson.ObjectID
-		var wsHex []string
-		for workspaces.Next(ctx) {
-			var w struct {
-				ID bson.ObjectID `bson:"_id"`
-			}
-			if workspaces.Decode(&w) == nil {
-				wsIDs = append(wsIDs, w.ID)
-				wsHex = append(wsHex, w.ID.Hex())
-			}
+		wsIDs, err := collectIDs(ctx, mongo.DB.Collection("workspaces"), bson.M{"workspace_owner": bson.M{"$in": ids}})
+		if err != nil {
+			fmt.Println("  lookup failed:", err)
+			return
 		}
-		_ = workspaces.Close(ctx)
+		wsHex := make([]string, 0, len(wsIDs))
+		for _, id := range wsIDs {
+			wsHex = append(wsHex, id.Hex())
+		}
 
-		folders, _ := mongo.DB.Collection("folders").Find(ctx, bson.M{"workspaceId": bson.M{"$in": wsHex}})
-		var folderIDs []bson.ObjectID
-		for folders.Next(ctx) {
-			var f struct {
-				ID bson.ObjectID `bson:"_id"`
-			}
-			if folders.Decode(&f) == nil {
-				folderIDs = append(folderIDs, f.ID)
-			}
+		folderIDs, err := collectIDs(ctx, mongo.DB.Collection("folders"), bson.M{"workspaceId": bson.M{"$in": wsHex}})
+		if err != nil {
+			fmt.Println("  lookup failed:", err)
+			return
 		}
-		_ = folders.Close(ctx)
 
-		sets, _ := mongo.DB.Collection("flashcardsets").Find(ctx, bson.M{"workspaceId": bson.M{"$in": wsIDs}})
-		var setIDs []bson.ObjectID
-		for sets.Next(ctx) {
-			var s struct {
-				ID bson.ObjectID `bson:"_id"`
-			}
-			if sets.Decode(&s) == nil {
-				setIDs = append(setIDs, s.ID)
-			}
+		setIDs, err := collectIDs(ctx, mongo.DB.Collection("flashcardsets"), bson.M{"workspaceId": bson.M{"$in": wsIDs}})
+		if err != nil {
+			fmt.Println("  lookup failed:", err)
+			return
 		}
-		_ = sets.Close(ctx)
 
 		deletions := []struct {
 			collection string
@@ -120,7 +105,7 @@ func main() {
 			{"notifications", bson.M{"recipientId": bson.M{"$in": ids}}},
 			{"workspaceinvitations", bson.M{"workspaceId": bson.M{"$in": wsIDs}}},
 			{"workspaces", bson.M{"_id": bson.M{"$in": wsIDs}}},
-			{"unverifiedusers", bson.M{"email": bson.M{"$regex": `^(e2e|out)_.*@test\.dev$`}}},
+			{"unverifiedusers", bson.M{"email": bson.M{"$regex": `^(e2e|out|fs)_.*@test\.dev$`}}},
 			{"users", bson.M{"_id": bson.M{"$in": ids}}},
 		}
 
@@ -137,4 +122,23 @@ func main() {
 		fmt.Println("done. test users:", len(ids), "workspaces:", len(wsIDs))
 		_ = strings.TrimSpace("")
 	}
+}
+
+func collectIDs(ctx context.Context, coll *mongo.Collection, filter bson.M) ([]bson.ObjectID, error) {
+	cursor, err := coll.Find(ctx, filter)
+	if err != nil {
+		return nil, err
+	}
+	defer cursor.Close(ctx)
+
+	ids := []bson.ObjectID{}
+	for cursor.Next(ctx) {
+		var doc struct {
+			ID bson.ObjectID `bson:"_id"`
+		}
+		if cursor.Decode(&doc) == nil {
+			ids = append(ids, doc.ID)
+		}
+	}
+	return ids, cursor.Err()
 }

@@ -39,6 +39,8 @@ func (h *Hub) Serve(conn *websocket.Conn, userID, username, avatarURL string) {
 		c.writePump()
 	}()
 
+	c.Send(EventConnected, map[string]any{"socketId": c.id, "userId": userID}, nil)
+
 	c.readPump()
 	c.close()
 	<-writeDone

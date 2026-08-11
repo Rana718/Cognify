@@ -1,0 +1,35 @@
+version: "3"
+
+vars:
+  SERVER_DIR: server
+  UI_DIR: ui
+
+tasks:
+  server:
+    desc: "Run the Go API server with hot reload (air)"
+    dir: "{{.SERVER_DIR}}"
+    cmds:
+      - air -c .air.toml
+
+  worker:
+    desc: "Run the background worker with hot reload (air)"
+    dir: "{{.SERVER_DIR}}"
+    cmds:
+      - air -c .air.worker.toml
+
+  dbinspect:
+    desc: "Inspect MongoDB collections and verify struct decoding"
+    dir: "{{.SERVER_DIR}}"
+    cmds:
+      - go run ./cmd/dbinspect
+
+  ui:
+    desc: "Run the Next.js dev server (port 3000)"
+    dir: "{{.UI_DIR}}"
+    cmds:
+      - bun run dev
+
+  dev:
+    desc: "Launch API server + worker side-by-side in Zellij"
+    cmds:
+      - zellij --layout .zellij/dev.kdl

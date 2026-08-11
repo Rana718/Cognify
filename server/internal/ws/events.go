@@ -43,6 +43,7 @@ const (
 
 	EventUserRejoin = "user:rejoin"
 	EventAck        = "ack"
+	EventConnected  = "connected"
 )
 
 const (

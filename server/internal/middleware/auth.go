@@ -88,5 +88,8 @@ func extractToken(c fiber.Ctx, cookieName string) string {
 			return strings.TrimSpace(after)
 		}
 	}
-	return c.Cookies(cookieName)
+	if token := c.Cookies(cookieName); token != "" {
+		return token
+	}
+	return c.Query("token")
 }

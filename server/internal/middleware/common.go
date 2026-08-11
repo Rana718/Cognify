@@ -15,8 +15,13 @@ import (
 )
 
 func CORS(cfg *config.Config) fiber.Handler {
+	// AllowCredentials=true forbids the wildcard origin; list allowed origins explicitly.
+	origins := []string{cfg.AppURL}
+	if cfg.APIURL != cfg.AppURL {
+		origins = append(origins, cfg.APIURL)
+	}
 	return cors.New(cors.Config{
-		AllowOrigins:     cfg.AllowedOrigins,
+		AllowOrigins:     origins,
 		AllowMethods:     []string{fiber.MethodGet, fiber.MethodPost, fiber.MethodPut, fiber.MethodPatch, fiber.MethodDelete, fiber.MethodOptions},
 		AllowHeaders:     []string{fiber.HeaderOrigin, fiber.HeaderContentType, fiber.HeaderAccept, fiber.HeaderAuthorization, "x-internal-secret"},
 		AllowCredentials: true,
