@@ -32,7 +32,7 @@ export const Footer = () => {
                 <Terminal size={18} className="text-[#63FF9D]" />
               </div>
               <span className="text-xl font-bold text-[#63FF9D] tracking-tight">
-                Studysprout
+                Cognify
               </span>
             </div>
             <p
@@ -42,7 +42,7 @@ export const Footer = () => {
               recall.
             </p>
             <div className="text-[11px] text-gray-600 font-mono relative z-[20]">
-              © {new Date().getFullYear()} StudySprout. Engineering by{" "}
+              © {new Date().getFullYear()} Cognify. Engineering by{" "}
               <a
                 href={process.env.NEXT_PUBLIC_LINKEDIN_PROFILE}
                 target="_blank"

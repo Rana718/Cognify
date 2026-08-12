@@ -1,6 +1,6 @@
 /**
  * @slice folderSlice
- * @description Manages the normalized lifecycle of Folders within StudySprout.
+ * @description Manages the normalized lifecycle of Folders within Cognify.
  * Organizes data into workspace-specific buckets to optimize large-scale state trees.
  * * KEY ARCHITECTURAL FEATURES:
  * 1. Workspace Isolation: Folders are keyed by `workspaceId`, ensuring that switching

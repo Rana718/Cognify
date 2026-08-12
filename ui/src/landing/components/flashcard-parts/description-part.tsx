@@ -262,7 +262,7 @@ export const DescriptionPart = ({
                     On-Demand Active Recall
                   </h4>
                   <p className="text-[10px] text-gray-500 leading-relaxed">
-                    {`StudySprout doesn't just store notes; it deconvolves them 
+                    {`Cognify doesn't just store notes; it deconvolves them 
                                     into surgical study sets. Try these actions to see the
                                     engine in work:`}
                   </p>
@@ -279,7 +279,7 @@ export const DescriptionPart = ({
                     On-Demand Active Recall
                   </h4>
                   <p className="text-xs text-gray-500 leading-relaxed">
-                    {`StudySprout doesn't just store notes; it deconvolves them 
+                    {`Cognify doesn't just store notes; it deconvolves them 
                                     into surgical study sets. Try these actions to see the
                                     engine in work:`}
                   </p>

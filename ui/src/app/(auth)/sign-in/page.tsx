@@ -89,7 +89,7 @@ const SignIn = () => {
             <div className="w-2 h-2 rounded-full bg-[#63FF9D] animate-pulse" />
           </div>
           <span className="text-[#63FF9D] font-black text-xl tracking-tighter group-hover:text-white transition-colors">
-            Studysprout
+            Cognify
           </span>
         </Link>
       </div>

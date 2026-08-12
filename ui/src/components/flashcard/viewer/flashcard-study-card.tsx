@@ -1,6 +1,6 @@
 /**
  * @component FlashcardStudyCard
- * @description The core interactive learning engine for StudySprout.
+ * @description The core interactive learning engine for Cognify.
  * Implements a Spaced Repetition System (SRS) interface with support for multiple
  * flashcard types and real-time progress tracking.
  * * * Core Features:

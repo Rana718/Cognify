@@ -181,7 +181,7 @@ export const WorkspaceShowcaseSection = () => {
                 <p className="text-xs text-gray-500 leading-relaxed">
                   {isExtracting
                     ? "Fracturing document into atomic nodes. Extracting structure from Methodology.pdf..."
-                    : "Drop research papers via the file tree to watch Studysprout fracture them into logical folder architecture automatically."}
+                    : "Drop research papers via the file tree to watch Cognify fracture them into logical folder architecture automatically."}
                 </p>
               </div>
             </div>

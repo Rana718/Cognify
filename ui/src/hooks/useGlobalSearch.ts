@@ -41,7 +41,7 @@ const EMPTY_RESULTS: GroupedResults = {
 
 // --- Recent history (localStorage) ---
 
-const RECENT_KEY = "studysprout_search_recent";
+const RECENT_KEY = "cognify_search_recent";
 const MAX_RECENT = 0;
 
 function loadRecent(): SearchResult[] {

@@ -1,6 +1,6 @@
 /**
  * @component FeedbackForm
- * @description A comprehensive feedback collection system for StudySprout.
+ * @description A comprehensive feedback collection system for Cognify.
  * Allows users to submit Bug Reports, Feature Requests, and Testimonials (Complements)
  * within a single unified interface.
  * * * Key Technical Features:
@@ -48,7 +48,7 @@ const CATEGORIES: Category[] = [
   {
     id: "complement",
     label: "Complement",
-    placeholder: "Share what you love about Studysprout...",
+    placeholder: "Share what you love about Cognify...",
     name: "complement-text",
     hint: "Shown in testimonials.",
   },

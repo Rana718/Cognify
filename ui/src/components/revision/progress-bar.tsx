@@ -1,6 +1,6 @@
 /**
  * @component ProgressBar
- * @description A specialized progress visualization component designed for the StudySprout flashcard system.
+ * @description A specialized progress visualization component designed for the Cognify flashcard system.
  * It supports a "polymorphic" visual state to distinguish between the user's primary progress and
  * background/other user activities.
  * * * Features:

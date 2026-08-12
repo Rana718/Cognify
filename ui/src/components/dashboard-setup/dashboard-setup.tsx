@@ -224,7 +224,7 @@ const DashboardSetup = () => {
         >
           <div className="flex items-center gap-x-2">
             <span className="text-white text-base font-bold tracking-tight">
-              Studysprout
+              Cognify
             </span>
             <span
               className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-white/5 tracking-widest"

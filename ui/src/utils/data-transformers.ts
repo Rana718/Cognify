@@ -119,7 +119,7 @@ const parseDataSafety = (dataString: string | undefined): any[] => {
 /**
  * @method transformFile
  * @description Standardizes the File entity for the Redux store.
- * This is the most complex transformation in StudySprout as it handles
+ * This is the most complex transformation in Cognify as it handles
  * the Block-based content dictionary and binary synchronization.
  * * Key Transformation Tasks:
  * - Block Normalization: Converts Mongoose Maps to serializable Plain Objects.

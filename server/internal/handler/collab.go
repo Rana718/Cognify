@@ -383,7 +383,7 @@ func (h *CollabHandler) UploadImage(c fiber.Ctx) error {
 	}
 	defer handle.Close()
 
-	upload, err := h.media.Upload(c.Context(), file.Filename, handle, "studysprout-images", cloudinary.ResourceImage)
+	upload, err := h.media.Upload(c.Context(), file.Filename, handle, "cognify-images", cloudinary.ResourceImage)
 	if err != nil {
 		return err
 	}

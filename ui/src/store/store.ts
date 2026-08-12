@@ -1,6 +1,6 @@
 /**
  * @module ReduxStore
- * @description The centralized state management engine for StudySprout.
+ * @description The centralized state management engine for Cognify.
  * Orchestrates domain-specific slices into a unified global state tree.
  * * * ARCHITECTURAL DESIGN:
  * 1. Domain Separation: Segregates state into logical units (User, Workspace, Flashcards)

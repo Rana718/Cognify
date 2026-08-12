@@ -103,7 +103,7 @@ export const Navbar = () => {
               href="#hero-section"
               className="hover:text-white transition-colors duration-300"
             >
-              StudySprout
+              Cognify
             </a>
           </div>
 

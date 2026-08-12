@@ -8,7 +8,7 @@
  * 2. Scope-Bound Creation: The `addFolder` method strictly requires a `workspaceId`,
  * enforcing data integrity within the workspace hierarchy.
  * 3. Unified API Pattern: Follows a consistent RESTful pattern used across the
- * StudySprout service layer, facilitating easier debugging and maintenance.
+ * Cognify service layer, facilitating easier debugging and maintenance.
  * 4. Observability: Includes strategic logging (e.g., `console.log`) to monitor
  * folder-to-file data flow during development.
  */

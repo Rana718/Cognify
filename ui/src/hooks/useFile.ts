@@ -1,6 +1,6 @@
 /**
  * @hook useFile
- * @description The central business logic hub for file and block management in StudySprout.
+ * @description The central business logic hub for file and block management in Cognify.
  * * CORE ARCHITECTURAL PATTERNS:
  * 1. Hybrid State Management: Combines Redux for global UI state with Ref-based caching
  * for network efficiency, ensuring data only fetches when necessary.

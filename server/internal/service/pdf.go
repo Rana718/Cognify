@@ -84,7 +84,7 @@ func (s *PDFService) Inspect(ctx context.Context, workspaceID, userID bson.Objec
 		return nil, apperr.BadRequest("Could not read the PDF page count")
 	}
 
-	upload, err := s.media.Upload(ctx, filename, strings.NewReader(string(data)), "studysprout-pdfs", cloudinary.ResourceAuto)
+	upload, err := s.media.Upload(ctx, filename, strings.NewReader(string(data)), "cognify-pdfs", cloudinary.ResourceAuto)
 	if err != nil {
 		return nil, err
 	}

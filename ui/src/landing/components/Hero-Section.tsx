@@ -196,7 +196,7 @@ export const HeroSection = () => {
                 <h3
                   className="text-white font-black uppercase tracking-widest text-xs"
                 >
-                  Studysprout Sandbox
+                  Cognify Sandbox
                   <span className="text-gray-500 font-medium ml-2">
                     — Interactive Playground
                   </span>

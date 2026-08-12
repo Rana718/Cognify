@@ -36,7 +36,7 @@ export const usePDFProcessor = () => {
           toast({
             title: "Unsupported PDF",
             description:
-              "Studysprout works best with searchable PDFs. Scanned documents are currently not supported.",
+              "Cognify works best with searchable PDFs. Scanned documents are currently not supported.",
             variant: "destructive",
           });
         }

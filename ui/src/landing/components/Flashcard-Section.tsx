@@ -205,7 +205,7 @@ export const FlashcardSection = () => {
       title: "Custom Review - Deconvolved",
       data: [
         {
-          q: "What metric determines the review interval in StudySprout's SRS?",
+          q: "What metric determines the review interval in Cognify's SRS?",
           a: "User historical retention rate and unique forgetting curve.",
         },
         {

@@ -251,7 +251,7 @@ func (h *AuthHandler) fetchOAuthProfile(name string, provider oauthProvider, acc
 	req, _ := http.NewRequest(http.MethodGet, provider.userURL, nil)
 	req.Header.Set("Authorization", "Bearer "+accessToken)
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "StudySprout")
+	req.Header.Set("User-Agent", "Cognify")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return "", "", "", err
@@ -290,7 +290,7 @@ func (h *AuthHandler) fetchGitHubEmail(accessToken string) (string, error) {
 	req, _ := http.NewRequest(http.MethodGet, "https://api.github.com/user/emails", nil)
 	req.Header.Set("Authorization", "Bearer "+accessToken)
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "StudySprout")
+	req.Header.Set("User-Agent", "Cognify")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return "", err

@@ -1,1 +1,1 @@
-export const DB_NAME = "studySproutUser";
+export const DB_NAME = "cognifyUser";

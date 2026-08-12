@@ -30,7 +30,7 @@ import {
   type MainEditorWrapperProps,
 } from "./editor-section-parts/main-editor-wrapper";
 
-const HEADING_PHRASE = "Getting Started with StudySprout";
+const HEADING_PHRASE = "Getting Started with Cognify";
 const LOOP_ACTIONS = [
   {
     type: "paragraph",

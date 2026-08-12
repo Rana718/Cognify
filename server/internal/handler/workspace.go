@@ -70,7 +70,7 @@ func (h *WorkspaceHandler) Create(c fiber.Ctx) error {
 		IsPublic: c.FormValue("isPublic") == "true",
 	}
 
-	if upload, err := uploadFormFile(c, h.media, "logo", "studysprout", cloudinary.ResourceImage); err != nil {
+	if upload, err := uploadFormFile(c, h.media, "logo", "cognify", cloudinary.ResourceImage); err != nil {
 		return err
 	} else {
 		in.Logo = upload
@@ -136,7 +136,7 @@ func (h *WorkspaceHandler) UpdateLogo(c fiber.Ctx) error {
 		return err
 	}
 
-	upload, err := uploadFormFile(c, h.media, "newLogo", "studysprout", cloudinary.ResourceImage)
+	upload, err := uploadFormFile(c, h.media, "newLogo", "cognify", cloudinary.ResourceImage)
 	if err != nil {
 		return err
 	}

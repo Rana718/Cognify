@@ -1,6 +1,6 @@
 /**
  * @slice workspaceMembersSlice
- * @description Manages the collaborative state and membership registry for StudySprout.
+ * @description Manages the collaborative state and membership registry for Cognify.
  * Facilitates access control and peer-presence features.
  * * KEY ARCHITECTURAL FEATURES:
  * 1. Segmented State Architecture: Organizes members by `workspaceId` buckets,

@@ -1,9 +1,9 @@
-// StudySprout dev layout
+// Cognify dev layout
 // Left pane  → Go API server  (task server)
 // Right pane → asynq worker   (task worker)
 
 layout {
-    tab name="StudySprout" {
+    tab name="Cognify" {
         pane split_direction="vertical" {
             pane name="api" command="task" {
                 args "server"

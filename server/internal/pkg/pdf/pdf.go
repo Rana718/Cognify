@@ -89,7 +89,7 @@ func (e *Extractor) Available() bool {
 }
 
 func (e *Extractor) Extract(ctx context.Context, data []byte, startPage, endPage int) ([]Block, error) {
-	tmp, err := os.CreateTemp("", "studysprout-*.pdf")
+	tmp, err := os.CreateTemp("", "cognify-*.pdf")
 	if err != nil {
 		return nil, fmt.Errorf("pdf temp file: %w", err)
 	}

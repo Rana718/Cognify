@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-const SESSION_COOKIE = process.env.NEXT_PUBLIC_SESSION_COOKIE ?? "ss_session";
+const SESSION_COOKIE = process.env.NEXT_PUBLIC_SESSION_COOKIE ?? "cog_session";
 
 export function proxy(request: NextRequest) {
   const session = request.cookies.get(SESSION_COOKIE)?.value;

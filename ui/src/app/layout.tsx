@@ -1,5 +1,5 @@
 /**
- * ROOT LAYOUT (Studysprout)
+ * ROOT LAYOUT (Cognify)
  * -------------------------
  * This is the entry point of the React component tree.
  * It initialize all Global Context Providers required for:
@@ -25,7 +25,7 @@ import { SocketProvider } from "@/lib/providers/socket-provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "StudySprout",
+  title: "Cognify",
   description: "Note taking app",
   icons: {
     icon: "/images/tab_logo.png",

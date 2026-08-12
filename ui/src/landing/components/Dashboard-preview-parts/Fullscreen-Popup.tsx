@@ -201,7 +201,7 @@ export const FullscreenPopup: React.FC<FullscreenPopupProps> = ({
           <span
             className="text-white font-black uppercase tracking-widest text-[10px] sm:text-xs truncate"
           >
-            {type === "flashcard" ? "Flashcard Editor" : " Studysprout Sandbox"}
+            {type === "flashcard" ? "Flashcard Editor" : " Cognify Sandbox"}
             <span className="hidden sm:inline text-gray-500 font-medium ml-2">
               - Interactive Playground
             </span>

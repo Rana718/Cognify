@@ -65,12 +65,12 @@ func Load() (*Config, error) {
 		Port: env("PORT", "8080"),
 
 		MongoURL: env("MONGO_URL", ""),
-		DBName:   env("DB_NAME", "studySproutUser"),
+		DBName:   env("DB_NAME", "cognifyUser"),
 		RedisURL: env("REDIS_URL", "redis://localhost:6379"),
 
 		JWTSecret:     env("JWT_SECRET", ""),
 		JWTExpiry:     duration("JWT_EXPIRY", 30*24*time.Hour),
-		CookieName:    env("COOKIE_NAME", "ss_session"),
+		CookieName:    env("COOKIE_NAME", "cog_session"),
 		CookieDomain:  env("COOKIE_DOMAIN", ""),
 		CookieSecure:  boolean("COOKIE_SECURE", false),
 		InternalToken: env("INTERNAL_SECRET", ""),
@@ -92,13 +92,13 @@ func Load() (*Config, error) {
 		SMTPPort:   integer("SMTP_PORT", 587),
 		SMTPUser:   env("BREVO_SMTP_USER", ""),
 		SMTPPass:   env("BREVO_SMTP_PASS", ""),
-		MailFrom:   env("MAIL_FROM", "StudySprout <no-reply@studysprout.app>"),
+		MailFrom:   env("MAIL_FROM", "Cognify <no-reply@cognify.app>"),
 		OwnerEmail: env("OWNER_EMAIL", ""),
 
 		CloudinaryCloudName: env("CLOUDINARY_CLOUD_NAME", ""),
 		CloudinaryAPIKey:    env("CLOUDINARY_API_KEY", ""),
 		CloudinaryAPISecret: env("CLOUDINARY_API_SECRET", ""),
-		CloudinaryPreset:    env("CLOUDINARY_UPLOAD_PRESET", "studysprout"),
+		CloudinaryPreset:    env("CLOUDINARY_UPLOAD_PRESET", "cognify"),
 
 		GeminiAPIKey: env("GEMINI_API_KEY", ""),
 		GeminiModel:  env("GEMINI_MODEL", "gemini-2.5-flash"),

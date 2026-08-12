@@ -1,6 +1,6 @@
 /**
  * @component BannerSection
- * @description A dynamic header component for a Studysprout app.
+ * @description A dynamic header component for a Cognify app.
 
 
 

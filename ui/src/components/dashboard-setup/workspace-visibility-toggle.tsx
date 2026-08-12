@@ -1,6 +1,6 @@
 /**
  * @component WorkspaceVisibilityToggle
- * @description A controlled input wrapper designed for StudySprout's workspace settings.
+ * @description A controlled input wrapper designed for Cognify's workspace settings.
  * It abstracts the generic ToggleSwitch into a semantic "Visibility" selector.
  * * * Features:
  * - Controlled Component: Relies on parent state (value/onChange) for predictable data flow.

@@ -42,7 +42,7 @@ export async function SearchUsers(value: string) {
 /**
  * @method addWorkspaceMember
  * @description Persists a new membership record.
- * Defaults to 'editor' to foster immediate collaboration in StudySprout.
+ * Defaults to 'editor' to foster immediate collaboration in Cognify.
  */
 export async function addWorkspaceMember(
   workspaceId: string,

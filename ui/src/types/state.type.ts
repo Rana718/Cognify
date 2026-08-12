@@ -1,6 +1,6 @@
 /**
  * @module ReduxStateModels
- * @description Centralized Type Definitions for the StudySprout Redux Store.
+ * @description Centralized Type Definitions for the Cognify Redux Store.
  * * ARCHITECTURAL PRINCIPLES:
  * 1. Data Normalization: Implements the 'Dictionary' pattern (`byId` / `allIds`)
  * to ensure O(1) lookup speeds and prevent redundant re-renders.

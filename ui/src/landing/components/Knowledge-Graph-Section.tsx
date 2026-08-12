@@ -126,7 +126,7 @@ export const KnowledgeGraphSection = () => {
             <p className="text-[10px] md:text-xs text-gray-400 leading-relaxed">
               {hoveredNode === "trans"
                 ? "Critical path detected: 'Transformers' relies on 'Attention' and 'Linear Algebra' foundations."
-                : "The graph visualizes your cognitive dependencies. StudySprout's AI maps prerequisites as you build your second brain."}
+                : "The graph visualizes your cognitive dependencies. Cognify's AI maps prerequisites as you build your second brain."}
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 /**
  * @slice workspaceSlice
- * @description The root organizational slice for StudySprout. Manages a normalized
+ * @description The root organizational slice for Cognify. Manages a normalized
  * collection of Workspaces and tracks the globally active context.
  * * KEY ARCHITECTURAL FEATURES:
  * 1. Normalized State Pattern: Uses `byId` and `allIds` to enable O(1) lookups and

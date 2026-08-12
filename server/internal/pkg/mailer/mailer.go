@@ -56,7 +56,7 @@ func (m *Mailer) SendVerification(email, username, code string) error {
 		`<p>Hello <strong>%s</strong>,</p><p>Your verification code is: <strong>%s</strong></p><p>This code will expire in 10 minutes.</p>`,
 		username, code,
 	)
-	return m.send(email, "StudySprout Verification Code", html, "")
+	return m.send(email, "Cognify Verification Code", html, "")
 }
 
 func (m *Mailer) SendPasswordReset(username, email, link string) error {

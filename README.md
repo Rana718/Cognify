@@ -1,13 +1,13 @@
-# StudySprout
+# Cognify
 
 > **Block-based collaborative workspace that turns your notes into knowledge.**  
 > Write, organize, collaborate in real time, auto-generate AI flashcards, visualize concept graphs, and extract knowledge from PDFs — all in one place.
 
 ---
 
-## What is StudySprout?
+## What is Cognify?
 
-StudySprout is a full-stack productivity and learning platform built for students and knowledge workers. It combines a rich block-based document editor with AI-powered study tools so the notes you write actively help you learn — not just sit on a page.
+Cognify is a full-stack productivity and learning platform built for students and knowledge workers. It combines a rich block-based document editor with AI-powered study tools so the notes you write actively help you learn — not just sit on a page.
 
 The platform is split into two independently deployable services:
 
@@ -179,7 +179,7 @@ task dev       # All three in a Zellij split layout
 |---|---|
 | `NEXT_PUBLIC_API_URL` | Go backend base URL (`http://localhost:8080`) |
 | `NEXT_PUBLIC_REALTIME_URL` | WebSocket server URL (`http://localhost:8080`) |
-| `NEXT_PUBLIC_SESSION_COOKIE` | Cookie name (`ss_session`) |
+| `NEXT_PUBLIC_SESSION_COOKIE` | Cookie name (`cog_session`) |
 
 ---
 
