@@ -92,47 +92,41 @@ export const ActivityCard = ({ event }: { event: ActivityEvent }) => {
     m.fileId !== undefined;
 
   return (
-    <div
-      className="bg-[#0f172a] border border-[#1e2d45] rounded-2xl p-4 flex flex-col justify-between gap-3 w-full min-w-0 transition-all duration-150 hover:border-white/10"
-    >
-      {/* Top Row: Info and Timestamp */}
+    <div className="bg-[#111318] border border-white/5 rounded-xl p-3.5 flex flex-col justify-between gap-2.5 w-full min-w-0 transition-colors hover:border-white/10">
+      {/* Top Row */}
       <div className="flex justify-between items-start gap-x-2 w-full">
         <EventIcon type={event.type} />
-        <span className="text-[11px] text-[#4b5563] shrink-0 mt-0.5">
+        <span className="text-[10px] text-zinc-600 shrink-0 mt-0.5">
           {relativeTime(event.createdAt)}
         </span>
       </div>
 
       {/* Description */}
-      <p className="m-0 text-[13px] font-medium text-[#e2e2f0] leading-relaxed flex-1 mt-1">
+      <p className="text-[12px] font-medium text-zinc-300 leading-relaxed flex-1">
         {event.description}
       </p>
 
       {/* Stats row */}
       {hasStatesMetadata && (
-        <div
-          className="flex items-center gap-x-3 text-[12px] text-gray-500 border-t border-white/5 pt-2.5 mt-1"
-        >
+        <div className="flex items-center gap-x-2.5 text-[11px] text-zinc-600 border-t border-white/5 pt-2">
           {m.fileCount !== undefined && (
             <span className="flex items-center gap-x-1">
-              <FileText size={14} /> {m.fileCount}
+              <FileText size={12} /> {m.fileCount}
             </span>
           )}
-          {/* Fallback for single targeted entries like reference files */}
           {m.fileCount === undefined && m.fileId && (
             <span className="flex items-center gap-x-1">
               <FileText size={12} /> 1 file
             </span>
           )}
           {m.cardCount !== undefined && (
-            <span className="flex items-center gap-x-1 text-emerald-400 font-medium">
-              <Zap size={14} className="fill-emerald-400/20" /> {m.cardCount}{" "}
-              cards
+            <span className="flex items-center gap-x-1 text-emerald-400/80 font-medium">
+              <Zap size={12} /> {m.cardCount} cards
             </span>
           )}
           {m.nodeCount !== undefined && (
             <span className="flex items-center gap-x-1">
-              <Sparkle size={14} /> {m.nodeCount} nodes
+              <Sparkle size={12} /> {m.nodeCount} nodes
             </span>
           )}
         </div>

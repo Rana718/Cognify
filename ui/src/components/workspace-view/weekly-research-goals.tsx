@@ -175,27 +175,15 @@ export const WeeklyResearchGoals = ({
   const today = new Date().toISOString().split("T")[0];
 
   return (
-    <div
-      className="bg-[#111827] border border-[#1f2937] rounded-[12px] py-5 px-6 text-[#e2e2f0] flex flex-1 flex-col justify-between"
-    >
+    <div className="bg-[#111318] border border-white/5 rounded-xl py-4 px-5 text-[#e2e2f0] flex flex-col gap-y-4">
       {/* Header */}
-      <div
-        className="flex flex-wrap justify-between items-start sm:items-center mb-5 shrink-0 gap-y-2"
-      >
+      <div className="flex flex-wrap justify-between items-center gap-y-1">
         <div>
-          <h2 className="m-0 text-[16px] font-[600px]">
-            Weekly Research Goals
-          </h2>
+          <h2 className="text-sm font-semibold text-white">Weekly Research Goals</h2>
           {data && (
-            <p className="mt-1 text-[13px] text-[#6b7280]">
+            <p className="mt-0.5 text-[12px] text-zinc-500">
               {data.weeklyTotal} / {data.weeklyTargetTotal} this week ·{" "}
-              <span
-                className={`${
-                  data.percentComplete >= 100
-                    ? "text-[#6ee7b7]"
-                    : "text-[#a78bfa]"
-                }`}
-              >
+              <span className={data.percentComplete >= 100 ? "text-emerald-400" : "text-purple-400"}>
                 {data.percentComplete}%
               </span>
             </p>
@@ -203,75 +191,44 @@ export const WeeklyResearchGoals = ({
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="bg-transparent border-none text-[#7c3aed] cursor-pointer text-[13px] font-[500px] p-0"
+          className="text-[12px] text-purple-400 hover:text-purple-300 transition-colors font-medium"
         >
           Manage Goal
         </button>
       </div>
 
-      <div className="flex-1 w-full min-h-[180px] sm:min-h-[220px]">
-        {/* Chart */}
+      <div className="w-full h-[180px]">
         {loading ? (
-          <div className="h-[100px] flex items-center justify-center text-[#4b5563] text-[13px]">
+          <div className="h-full flex items-center justify-center text-zinc-600 text-xs">
             Loading...
           </div>
         ) : data ? (
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart
-              data={data.days}
-              margin={{
-                top: 4,
-                right: 4,
-                left: -20,
-                bottom: 0,
-              }}
-            >
+            <ComposedChart data={data.days} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
-              <XAxis
-                dataKey="label"
-                tick={{ fill: "#6b7280", fontSize: 12 }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis
-                tick={{ fill: "#6b7280", fontSize: 12 }}
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip
-                content={<CustomTooltip />}
-                cursor={{ fill: "#1f2937" }}
-              />
-              <Bar dataKey="score" radius={[4, 4, 0, 0]} maxBarSize={36}>
+              <XAxis dataKey="label" tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: "#1f2937" }} />
+              <Bar dataKey="score" radius={[4, 4, 0, 0]} maxBarSize={32}>
                 {data.days.map((d) => (
-                  <Cell
-                    key={d.date}
-                    fill={d.date === today ? "#7c3aed" : "#2d2d4e"}
-                  />
+                  <Cell key={d.date} fill={d.date === today ? "#7c3aed" : "#2d2d4e"} />
                 ))}
               </Bar>
-
-              {/* Goal line */}
               <ReferenceLine
                 y={data.dailyTarget}
                 stroke="#a78bfa"
                 strokeDasharray="5 3"
-                label={{
-                  value: `Goal: ${data.dailyTarget}`,
-                  position: "right",
-                  fill: "#a78bfa",
-                  fontSize: 11,
-                }}
+                label={{ value: `Goal: ${data.dailyTarget}`, position: "right", fill: "#a78bfa", fontSize: 10 }}
               />
             </ComposedChart>
           </ResponsiveContainer>
         ) : (
-          <div className="h-[180px] text-[#4b5563] text-[13px] fllllllex items-center justify-center">
+          <div className="h-full flex items-center justify-center text-zinc-600 text-xs text-center px-4">
             No data yet. Start reviewing cards or editing files.
           </div>
         )}
       </div>
-      {/* Modal */}
+
       {showModal && data && (
         <ManageGoalsModal
           workspaceId={workspaceId}
@@ -284,9 +241,7 @@ export const WeeklyResearchGoals = ({
                     ...prev,
                     dailyTarget: newTarget,
                     weeklyTargetTotal: newTarget * 7,
-                    percentComplete: Math.round(
-                      (prev.weeklyTotal / (newTarget * 7)) * 100,
-                    ),
+                    percentComplete: Math.round((prev.weeklyTotal / (newTarget * 7)) * 100),
                   }
                 : prev,
             );

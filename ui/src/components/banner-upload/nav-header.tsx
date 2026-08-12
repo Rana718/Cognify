@@ -138,111 +138,84 @@ export const NavHeader: React.FC<NavHeaderProps> = ({
   const data = effectiveDetails as ReduxWorkSpace & ReduxFolder & ReduxFile;
 
   return (
-    <div className="w-full border-b border-white/5 bg-[#0b0b0c] select-none">
+    <div className="w-full border-b border-white/5 bg-[#0a0a0b] select-none sticky top-0 z-30">
       {data?.inTrash && (
-        <article
-          className="w-full py-2 px-3 bg-[#EB5757] flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4 text-center"
-        >
-          <span className="text-white text-xs sm:text-sm font-medium">
+        <article className="w-full py-2 px-4 bg-[#EB5757] flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4 text-center">
+          <span className="text-white text-xs font-medium">
             This {dirType} is in Trash.
           </span>
           <div className="flex items-center gap-2">
             <Button
-              size={"sm"}
-              variant={"outline"}
-              className="bg-transparent border-white text-white h-7 px-2.5 hover:bg-white hover:text-[#EB5757] text-xs font-medium"
+              size="sm"
+              variant="outline"
+              className="bg-transparent border-white text-white h-6 px-2 hover:bg-white hover:text-[#EB5757] text-xs"
               onClick={handleRestore}
               disabled={isLoading || !data}
             >
               Restore
             </Button>
             <Button
-              size={"sm"}
-              variant={"outline"}
-              className="bg-transparent border-white text-white h-7 px-2.5 hover:bg-white hover:text-[#EB5757] text-xs font-medium"
-              onClick={() => {
-                handleDelete();
-              }}
+              size="sm"
+              variant="outline"
+              className="bg-transparent border-white text-white h-6 px-2 hover:bg-white hover:text-[#EB5757] text-xs"
+              onClick={() => handleDelete()}
               disabled={isLoading || !data}
             >
               Delete
             </Button>
           </div>
-          <span className="text-sm text-white">{data.inTrash}</span>
+          <span className="text-xs text-white/80">{data.inTrash}</span>
         </article>
       )}
 
-      {/* Sub-Header: Path & Sync Status */}
-      <div
-        className="w-full h-14 pl-14 sm:pl-14 pr-3 sm:pr-4 flex items-center justify-between gap-3 sm:gap-4"
-      >
-        <div
-          className="flex-1 min-w-0 flex items-center gap-x-1.5 text-xs sm:text-sm font-medium text-[#e2e2f0] pr-1"
-        >
+      {/* Breadcrumb bar */}
+      <div className="w-full h-12 px-4 sm:px-5 flex items-center justify-between gap-3">
+        <div className="flex-1 min-w-0 flex items-center gap-x-1 text-xs font-medium text-zinc-400">
           {breadCrumbsData && (
             <>
-              {/* Workspace Node */}
-              <div
-                className="flex items-center gap-x-1 min-w-0 shrink-0 max-w-[80px] sm:max-w-[120px]"
-              >
-                <span>{breadCrumbsData.workspace.icon}</span>
-                <span className="truncate">
-                  {breadCrumbsData.workspace.title}
-                </span>
+              <div className="flex items-center gap-x-1 shrink-0 max-w-[90px] sm:max-w-[140px]">
+                <span className="text-sm leading-none">{breadCrumbsData.workspace.icon}</span>
+                <span className="truncate">{breadCrumbsData.workspace.title}</span>
               </div>
 
-              {/* Folder Node */}
               {breadCrumbsData.folder && (
                 <>
-                  <span className="text-gray-600 shrink-0">/</span>
-                  <div
-                    className="flex items-center gap-x-1 min-w-0 max-w-[70px] sm:max-w-[120px]"
-                  >
-                    <span>{breadCrumbsData.folder.icon}</span>
-                    <span className="truncate text-gray-400">
-                      {breadCrumbsData.folder.title}
-                    </span>
+                  <span className="text-zinc-700 shrink-0">/</span>
+                  <div className="flex items-center gap-x-1 min-w-0 max-w-[80px] sm:max-w-[130px]">
+                    <span className="text-sm leading-none">{breadCrumbsData.folder.icon}</span>
+                    <span className="truncate text-zinc-500">{breadCrumbsData.folder.title}</span>
                   </div>
                 </>
               )}
 
-              {/* File Node */}
               {breadCrumbsData.file && (
                 <>
-                  <span className="text-gray-600 shrink-0">/</span>
-                  <div
-                    className="flex items-center gap-x-1 min-w-0 max-w-[90px] sm:max-w-[160px]"
-                  >
-                    <span>{breadCrumbsData.file.icon}</span>
-                    <span className="truncate text-white font-semibold">
-                      {breadCrumbsData.file.title}
-                    </span>
+                  <span className="text-zinc-700 shrink-0">/</span>
+                  <div className="flex items-center gap-x-1 min-w-0 max-w-[100px] sm:max-w-[180px]">
+                    <span className="text-sm leading-none">{breadCrumbsData.file.icon}</span>
+                    <span className="truncate text-white font-semibold">{breadCrumbsData.file.title}</span>
                   </div>
                 </>
               )}
             </>
           )}
         </div>
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+
+        <div className="flex items-center gap-2 shrink-0">
           <Feedback editable={isEditable} />
           <Badge
             variant="secondary"
-            className={`hidden xs:inline-flex h-5 px-1.5 text-[10px] font-medium 
-                    border-none text-white transition-colors shrink-0
-                    ${isSaving ? "bg-orange-600" : "bg-emerald-600"}`}
+            className={`hidden xs:inline-flex h-5 px-1.5 text-[10px] font-medium border-none text-white transition-colors
+              ${isSaving ? "bg-orange-600" : "bg-emerald-600"}`}
           >
             {isSaving ? "Saving..." : "Saved"}
           </Badge>
-
-          {/* Divider */}
-          <span className="w-px h-6 bg-gray-600 shrink-0" aria-hidden="true" />
+          <span className="w-px h-4 bg-zinc-700 shrink-0" aria-hidden="true" />
           <NotificationCenter />
-          <div className="shrink-0 flex items-center">
-            <WorkspaceAccessControl
-              workspaceId={currentWorkspace?._id!}
-              editable={isEditable}
-            />
-          </div>
+          <WorkspaceAccessControl
+            workspaceId={currentWorkspace?._id!}
+            editable={isEditable}
+          />
         </div>
       </div>
     </div>

@@ -105,22 +105,18 @@ export const SystemOverviewHeader = ({
   };
 
   return (
-    <div className="flex flex-row flex-wrap justify-between items-end w-full mb-6 gap-y-4">
+    <div className="flex flex-row flex-wrap justify-between items-end w-full gap-y-3">
       {/* Left Section: Title and Subtitle */}
-      <div className="flex items-start gap-x-4 min-w-0 flex-1 group">
-        {/* Workspace Icon Container */}
-        <div
-          className="text-3xl sm:text-4xl text-purple-400 shrink-0 select-none flex item-center justify-center bg-zinc-800/30 p-2.5 rounded-xl border border-white/5 mt-1"
-        >
+      <div className="flex items-start gap-x-3 min-w-0 flex-1 group">
+        {/* Workspace Icon */}
+        <div className="text-2xl text-purple-400 shrink-0 flex items-center justify-center bg-zinc-800/40 p-2 rounded-xl border border-white/5 mt-0.5">
           {currentWorkspace?.iconId || <Briefcase size={16} />}
         </div>
 
-        {/* Text Column: Vertical stacked layout for Title Row + Subtitle */}
-        <div className="flex flex-col min-w-0 flex-1 gap-y-1">
-          {/* Title Row containing heading, pencil and trash */}
+        <div className="flex flex-col min-w-0 flex-1 gap-y-0.5">
           <div
             onClick={handleMouseClickInterception}
-            className="flex items-center gap-x-3 w-full min-w-0 py-1"
+            className="flex items-center gap-x-2 w-full min-w-0"
           >
             {isEditing ? (
               <input
@@ -132,50 +128,40 @@ export const SystemOverviewHeader = ({
                 onKeyDown={handleKeyDown}
                 onClick={(e) => e.stopPropagation()}
                 onDoubleClick={(e) => e.stopPropagation()}
-                className="text-2xl sm:text-3xl font-bold text-white bg-zinc-900 outline-hidden border border-purple-500/50 rounded-xl px-3 py-1 w-full max-w-xl cursor-text"
+                className="text-xl sm:text-2xl font-bold text-white bg-zinc-900 outline-hidden border border-purple-500/50 rounded-lg px-3 py-1 w-full max-w-xl"
               />
             ) : (
               <>
-                <h1
-                  className="text-2xl sm:text-3xl font-bold text-white tracking-tight truncate cursor-pointer max-w-max leading-none"
-                >
-                  {String(displayedTitle) ||
-                    currentWorkspace?.title ||
-                    "System Overview"}
+                <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate cursor-pointer leading-tight">
+                  {String(displayedTitle) || currentWorkspace?.title || "System Overview"}
                 </h1>
-
                 <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (!isEditing) startEditing();
-                  }}
-                  className="p-1.5 rounded-md text-zinc-500 hover:text-white hover:bg-zinc-800 transition-all flex sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0 cursor-pointer"
+                  onClick={(e) => { e.stopPropagation(); if (!isEditing) startEditing(); }}
+                  className="p-1 rounded text-zinc-600 hover:text-white hover:bg-zinc-800 transition-all sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0"
                 >
-                  <Pencil size={16} />
+                  <Pencil size={14} />
                 </button>
-
-                <button
-                  className="p-1.5 rounded-md text-red-500 hover:text-white hover:bg-red-400 transition-all flex sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0 cursor-pointer"
-                >
-                  <Trash2 size={16} />
+                <button className="p-1 rounded text-red-500/60 hover:text-white hover:bg-red-500/20 transition-all sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0">
+                  <Trash2 size={14} />
                 </button>
               </>
             )}
           </div>
           {typeof velocityText === "string" ? (
-            <p className="text-zinc-500 text-sm font-medium">{velocityText}</p>
+            <p className="text-zinc-500 text-xs font-medium">{velocityText}</p>
           ) : (
             velocityText
           )}
         </div>
       </div>
-      {/* Right Section: Action Button */}
+
+      {/* Right: Action Button */}
       <div className="shrink-0 self-end">
         <Button
           onClick={addFolderHandler}
-          className="bg-[#B794F4] hover:bg-[#9F7AEA] text-black font-bold py-2 px-4 rounded-lg flex items-center gap-x-2 transition-all shadow-lg shadow-purple-500/20"
+          className="bg-[#B794F4] hover:bg-[#9F7AEA] text-black font-bold py-1.5 px-3 rounded-lg flex items-center gap-x-1.5 text-sm transition-all shadow-lg shadow-purple-500/20"
         >
-          <PlusIcon size={18} strokeWidth={3} />
+          <PlusIcon size={16} strokeWidth={3} />
           <span>New Folder</span>
         </Button>
       </div>

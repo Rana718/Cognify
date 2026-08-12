@@ -17,7 +17,7 @@ export const FolderStatsRow = () => {
   const { stats, loading } = useFolderStats(currentFolder?._id);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
       <StatsCard
         title="Active Reading"
         value={

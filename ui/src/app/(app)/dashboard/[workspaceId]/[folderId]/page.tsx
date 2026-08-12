@@ -117,7 +117,7 @@ const FolderPage: React.FC<{
     );
   }
   return (
-    <div className="flex flex-col gap-y-8 pb-10 overflow-x-hidden">
+    <div className="flex flex-col min-h-full pb-10 overflow-x-hidden">
       {currentFolder && (
         <NavHeader
           dirType="folder"
@@ -125,51 +125,34 @@ const FolderPage: React.FC<{
           dirDetails={currentFolder}
         />
       )}
-      <div className="px-4 sm:px-6 lg:px-10 flex flex-col gap-y-10 max-w-[1600px] mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-stretch">
-          {/*Left Column */}
-          <div className="lg:col-span-3 flex flex-col gap-y-6">
-            {/* Header */}
+      <div className="px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-y-6 max-w-[1400px] mx-auto w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-3 flex flex-col gap-y-5">
             <FolderOverviewHeader
               folder={currentFolder}
               filesLength={filteredFiles.length ?? 0}
             />
-            {/* Stats */}
             <FolderStatsRow />
-            {/* Search & File List Placeholder */}
             <FolderFileList
               workspaceId={params.workspaceId}
               folderId={params.folderId}
               files={filteredFiles}
             />
-
-            <div className="mt-4">
-              <WeeklyLearningGoal
-                folderId={params.folderId}
-                workspaceId={params.workspaceId}
-              />
-            </div>
+            <WeeklyLearningGoal
+              folderId={params.folderId}
+              workspaceId={params.workspaceId}
+            />
           </div>
           {/* Right Column */}
-          <aside
-            className="lg:col-span-1 flex flex-col gap-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2em)] lg:overflow-y-auto"
-          >
-            {/* Graph */}
+          <aside className="lg:col-span-1 flex flex-col gap-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto">
             <RelationshipGraph level="folder" />
-
-            {/* Folder Flashcards Header */}
-            <div
-              className="bg-purple-900/10 border border-purple-500/20 rounded-2xl p-5 flex flex-col gap-y-4"
-            >
-              <div className="flex items-center justify-center gap-x-2">
-                <span
-                  className="text-[10px] font-bold text-zinc-500 tracking-widest uppercase"
-                >
+            <div className="bg-purple-900/10 border border-purple-500/20 rounded-xl p-4 flex flex-col gap-y-3">
+              <div className="flex items-center gap-x-2">
+                <span className="text-[10px] font-bold text-zinc-500 tracking-widest uppercase">
                   Folder Flashcards
                 </span>
-                <span
-                  className="bg-purple-600 text-[10px] px-2 py-0.5 rounded font-bold text-zinc-300"
-                >
+                <span className="bg-purple-600/80 text-[10px] px-1.5 py-0.5 rounded font-bold text-zinc-200">
                   CORE
                 </span>
               </div>

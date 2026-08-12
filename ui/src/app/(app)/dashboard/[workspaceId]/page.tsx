@@ -65,7 +65,7 @@ const WorkspacePage: React.FC<{ params: Promise<{ workspaceId: string }> }> = ({
     );
   }
   return (
-    <div className="flex flex-col gap-y-8 pb-10">
+    <div className="flex flex-col min-h-full pb-10">
       {currentWorkspace && (
         <NavHeader
           dirType="workspace"
@@ -73,7 +73,7 @@ const WorkspacePage: React.FC<{ params: Promise<{ workspaceId: string }> }> = ({
           dirDetails={currentWorkspace}
         />
       )}
-      <div className="px-4 sm:px-6 lg:px-10 flex flex-col gap-y-10 max-w-[1600px] mx-auto w-full">
+      <div className="px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-y-6 max-w-[1400px] mx-auto w-full">
         <SystemOverviewHeader workspaceId={params.workspaceId} />
         <MetricsOverview workspaceId={params.workspaceId} />
       </div>

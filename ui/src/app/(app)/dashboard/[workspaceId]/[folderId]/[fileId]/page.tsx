@@ -342,7 +342,7 @@ const FilePage: React.FC<{
   ]);
 
   if (!currentFile || currentFile._id !== fileId || loading) {
-    return <div>Loading file content...</div>;
+    return <div className="flex items-center justify-center h-32 text-zinc-500 text-sm">Loading file content...</div>;
   }
   return (
     <>
@@ -351,42 +351,35 @@ const FilePage: React.FC<{
         fileId={params.fileId}
         dirDetails={currentFile}
       />
-      <div
-        className="flex flex-col md:flex-row h-screen overflow-y-auto md:overflow-hidden relative"
-      >
-        {/*Center: Editor column  */}
-        <main className="flex-1 md:overflow-y-auto min-w-0">
-          <div className="px-4 sm:px-10 pt-8 pb-24">
+      <div className="flex flex-col lg:flex-row min-h-0 flex-1 relative">
+        {/* Center: Editor column */}
+        <main className="flex-1 min-w-0 overflow-y-auto">
+          <div className="px-4 sm:px-8 pt-6 pb-24">
             <div className="flex items-start justify-between gap-3">
               <FileHeader currentFile={currentFile} />
-
-              {/* Burger toggle: only shown below `lg` widths, since the panel is a
-                    fixed column on lg+ */}
+              {/* Mobile insights toggle */}
               <button
                 type="button"
                 onClick={() => setIsInsightsPanelOpen(true)}
                 aria-label="Open file insights panel"
-                className="lg:hidden flex-shrink-0 mt-1 p-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 transition-colors"
+                className="lg:hidden flex-shrink-0 mt-1 p-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 transition-colors"
               >
                 <PanelRightOpen className="w-4 h-4" />
               </button>
             </div>
-            {/* Editor content render */}
-            {/* [&_.bn-editor]:!px-0 overrides BlockNotes internal horizontal padding */}
-            <div className="mt-6 [&_.bn-editor]:!px-0 [&_.bn-block-outer]:!mx-0">
+            <div className="mt-4 [&_.bn-editor]:!px-0 [&_.bn-block-outer]:!mx-0">
               <DynamicTextEditor
                 key={`${params.fileId}-${!!binaryData}`}
                 fileId={params.fileId}
                 initialContentBinary={binaryData}
                 username={user?.username || ""}
-                // onChange= {onChangeHandler}
                 editable={!currentFile.inTrash}
               />
             </div>
           </div>
         </main>
 
-        {/* Backdrop: only rendered/interactive below `lg`, closes the drawer on click */}
+        {/* Mobile backdrop */}
         {isInsightsPanelOpen && (
           <div
             onClick={() => setIsInsightsPanelOpen(false)}
@@ -395,14 +388,17 @@ const FilePage: React.FC<{
           />
         )}
 
-        {/* Right: Insight panel */}
+        {/* Right: Insights panel */}
         <aside
-          className={`w-full sm:w-[380px] lg:w-[320px] xl:w-[360px] flex-shrink-0
-                border-white/10 border-l fixed lg:static top-0 right-0 h-full lg:h-auto
-                z-50 lg:z-auto lg:overflow-y-auto shadow-2xl lg:shadow-none
-                transition-transform duration-300 ease-in-out
-                ${isInsightsPanelOpen ? "translate-x-0" : "translate-x-full"}
-                lg:translate-x-0`}
+          className={`
+            w-[300px] xl:w-[320px] flex-shrink-0 border-l border-white/5
+            fixed lg:static top-0 right-0 h-full lg:h-auto
+            z-50 lg:z-auto overflow-y-auto
+            transition-transform duration-300 ease-in-out
+            bg-[#080C0C] lg:bg-transparent
+            ${isInsightsPanelOpen ? "translate-x-0" : "translate-x-full"}
+            lg:translate-x-0
+          `}
         >
           <FileInsightsPanel
             fileId={params.fileId}

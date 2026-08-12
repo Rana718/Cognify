@@ -80,12 +80,16 @@ const Sidebar: React.FC<SidebarProps> = ({ params, className }) => {
     return (
       <aside
         className={twMerge(
-          "hidden sm:flex sm:flex-col shrink-0 p-4",
-          "md:gap-4 !justify-between w-[240px] md:w-[260px] lg:w-[280px] xl:w-[300px]",
+          "hidden sm:flex sm:flex-col shrink-0 p-4 gap-4 justify-between",
+          "w-[240px] md:w-[260px] bg-[#080C0C] border-r border-white/5 h-full",
           className,
         )}
       >
-        <p>Loading workspaces...</p>
+        <div className="flex flex-col gap-2 mt-2">
+          {[...Array(5)].map((_, i) => (
+            <div key={i} className="h-6 bg-zinc-800/40 rounded-md animate-pulse" />
+          ))}
+        </div>
       </aside>
     );
   }
@@ -95,14 +99,9 @@ const Sidebar: React.FC<SidebarProps> = ({ params, className }) => {
   return (
     <aside
       className={twMerge(
-        `hidden sm:flex flex-col  shrink-0 p-4 md:gap-4 !justify-between transition-all
-       duration-300  bg-[#080C0C] border-r border-white/5 h-full',
-       ${
-         isRevisionSidebarOpen
-           ? "w-[80px]"
-           : "w-[240px] md:w-[260px] lg:w-[280px] xl:w-[300px]"
-       }
-     `,
+        `hidden sm:flex flex-col shrink-0 p-3 gap-3 justify-between
+         transition-all duration-300 bg-[#080C0C] border-r border-white/5 h-full
+         ${isRevisionSidebarOpen ? "w-[64px]" : "w-[240px] md:w-[260px]"}`,
         className,
       )}
     >

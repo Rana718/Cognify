@@ -53,11 +53,11 @@ export const MetricsOverview = ({ workspaceId }: { workspaceId: string }) => {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start">
       {/* Left Area: Stats and Goals*/}
-      <div className="lg:col-span-3 flex flex-col gap-y-6 h-full">
+      <div className="lg:col-span-3 flex flex-col gap-y-5">
         {/* Stats Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <StatsCard
             title="Reading Time"
             value={
@@ -92,22 +92,16 @@ export const MetricsOverview = ({ workspaceId }: { workspaceId: string }) => {
           />
         </div>
 
-        {/* Weekly Goals Chart Area */}
         <WeeklyResearchGoals workspaceId={workspaceId} />
         <RecentActivity workspaceId={workspaceId} />
       </div>
 
       {/* Right: Quick Actions Sidebar */}
-      <div
-        className="lg:col-span-1 flex flex-col gap-y-6 lg:sticky lg:max-h-[calc(100vh-2rem)] lg:top-4 lg:overflow-y-auto"
-      >
-        <div
-          className="bg-purple-900/10 border border-purple-500/20 rounded-2xl p-5 flex flex-col gap-y-4"
-        >
+      <div className="lg:col-span-1 flex flex-col gap-y-4 lg:sticky lg:top-[3.5rem] lg:max-h-[calc(100vh-4.5rem)] lg:overflow-y-auto">
+        <div className="bg-purple-900/10 border border-purple-500/20 rounded-xl p-4 flex flex-col gap-y-3">
           <h3 className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
             Quick Action
           </h3>
-
           <FlashcardSection workspaceId={workspaceId} />
 
           {!hasGraph && (
@@ -119,21 +113,19 @@ export const MetricsOverview = ({ workspaceId }: { workspaceId: string }) => {
                   : hasGraph
                     ? "View Graph"
                     : folderCount < 2
-                      ? "Map Graph (2+ folder needed)"
+                      ? "Map Graph (2+ folders needed)"
                       : "Generate Map Graph"
               }
               handleAction={handleMapGraph}
               disabled={isGenerating || folderCount < 2}
               disabledMessage={
                 folderCount < 2 && !isGenerating
-                  ? "You need at least 2 folders in the workspace to generate a concept graph."
+                  ? "You need at least 2 folders to generate a concept graph."
                   : undefined
               }
               tooltipClassName="border-red-500/30 bg-zinc-900 text-red-300"
               tooltipSide="top"
-              iconClassName={
-                isGenerating ? "animate-spin text-purple-400" : null
-              }
+              iconClassName={isGenerating ? "animate-spin text-purple-400" : null}
               isGenerating={isGenerating}
             />
           )}

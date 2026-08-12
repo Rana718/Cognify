@@ -51,16 +51,16 @@ const SelectedWorkspaces: React.FC<SelectedWorkspacesProps> = ({
       onClick={() => {
         if (onClick) onClick(workspace);
       }}
-      className="flex rounded-md hover:bg-white/5 transition-all flex-row p-2 gap-2 justify-start cursor-pointer items-center my-1 group/item overflow-hidden"
+      className="flex rounded-md hover:bg-white/5 transition-all flex-row px-1 py-0.5 gap-2 justify-start cursor-pointer items-center group/item overflow-hidden"
     >
       {/* --- WORKSPACE ICON SECTION --- */}
       {workspaceLogo ? (
-        <div className="relative w-[26px] h-[26px] flex-shrink-0 rounded-full overflow-hidden">
+        <div className="relative w-[20px] h-[20px] flex-shrink-0 rounded-full overflow-hidden">
           <Image
             src={workspaceLogo}
             alt="workspace logo"
-            width="26"
-            height="26"
+            width="20"
+            height="20"
             objectFit="cover"
             priority={true}
             style={{ objectFit: "cover" }}
@@ -70,16 +70,16 @@ const SelectedWorkspaces: React.FC<SelectedWorkspacesProps> = ({
       ) : (
         /* Fallback UI: Renders the first letter of the workspace title */
         <div
-          className="w-[26px] h-[26px] flex-shrink-0 items-center justify-center bg-gray-200 text-gray-700 rounded-full text-sm font-bold"
+          className="w-[20px] h-[20px] flex-shrink-0 flex items-center justify-center bg-gray-200 text-gray-700 rounded-full text-xs font-bold"
         >
-          {workspace.title?.toUpperCase() || "W"}
+          {workspace.title?.[0]?.toUpperCase() || "W"}
         </div>
       )}
 
       {/* --- WORKSPACE INFO SECTION --- */}
       <div className="flex flex-col flex-grow min-w-0">
         <p
-          className="text-lg w-[170px] overflow-hidden whitespace-nowrap text-white text-ellipsis"
+          className="text-sm w-[160px] overflow-hidden whitespace-nowrap text-white text-ellipsis font-medium"
         >
           {workspace.title}
         </p>

@@ -124,14 +124,12 @@ const Layout: React.FC<LayoutProps> = ({ children, params: paramsPromise }) => {
 
   return (
     <WorkspaceSocketProvider>
-      <main className="flex overflow-hidden h-screen w-screen">
+      <main className="flex overflow-hidden h-screen w-screen bg-[#080C0C]">
         <WorkspaceSocketManager />
         <Sidebar params={params} className="hidden sm:flex" />
 
         {isRevisionSidebarOpen && (
-          <div
-            className="hidden sm:flex shrink-0 border-neutral-12/70 border-l-[1px] relative overflow-scroll"
-          >
+          <div className="hidden sm:flex shrink-0 border-white/5 border-l relative overflow-y-auto">
             <RevisionSidebar params={params} />
           </div>
         )}
@@ -142,9 +140,7 @@ const Layout: React.FC<LayoutProps> = ({ children, params: paramsPromise }) => {
           <Sidebar params={params} className="w-full flex h-full" />
         </MobileSidebar>
 
-        <div
-          className="border-neutral-12/70 border-l-[1px] w-full relative overflow-scroll"
-        >
+        <div className="border-white/5 border-l w-full relative overflow-y-auto overflow-x-hidden">
           {children}
         </div>
       </main>

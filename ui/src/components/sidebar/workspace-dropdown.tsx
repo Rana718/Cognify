@@ -141,7 +141,7 @@ const WorkspaceDropdown: React.FC<WorkspaceDropdownProps> = ({
       {/* Dropdown Action Trigger */}
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between w-full bg-[#141416]/40 border border-white/[0.04] hover:bg-white/[0.02] p-2 rounded-xl cursor-pointer transition-all duration-200"
+        className="flex items-center justify-between w-full bg-[#141416]/40 border border-white/[0.04] hover:bg-white/[0.02] px-2 py-1 rounded-lg cursor-pointer transition-all duration-200"
       >
         <div className="min-w-0 flex-1">
           {currentWorkspace ? (

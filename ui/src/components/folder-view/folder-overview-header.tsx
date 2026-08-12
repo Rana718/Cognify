@@ -134,15 +134,15 @@ export const FolderOverviewHeader = ({
   };
 
   return (
-    <div className="flex flex-row flex-wrap justify-between items-end w-full gap-y-4">
-      <div className="flex items-center gap-x-4 min-w-0 flex-1 group">
-        <div className="text-3xl sm:text-5xl shrink-0 select-none">
-          {folder.iconId || <Folder size={16} />}
+    <div className="flex flex-row flex-wrap justify-between items-end w-full gap-y-3">
+      <div className="flex items-center gap-x-3 min-w-0 flex-1 group">
+        <div className="text-3xl shrink-0 select-none leading-none">
+          {folder.iconId || <Folder size={20} />}
         </div>
         <div className="flex flex-col min-w-0 flex-1">
           <div
             onClick={handleMouseClickInterception}
-            className="flex items-center gap-x-3 w-full min-w-0 py-1"
+            className="flex items-center gap-x-2 w-full min-w-0"
           >
             {isEditing ? (
               <input
@@ -155,48 +155,40 @@ export const FolderOverviewHeader = ({
                 onKeyDown={handleKeyDown}
                 onClick={(e) => e.stopPropagation()}
                 onDoubleClick={(e) => e.stopPropagation()}
-                className="text-xl sm:text-3xl font-bold text-white bg-zinc-900 outline-hidden border border-purple-500/50 rounded-xl px-3 py-1 w-full max-w-xl cursor-text"
+                className="text-xl sm:text-2xl font-bold text-white bg-zinc-900 outline-hidden border border-purple-500/50 rounded-lg px-3 py-1 w-full max-w-xl"
               />
             ) : (
               <>
-                <h1
-                  className="text-xl sm:text-3xl font-bold text-white tracking-tight leading-none truncate cursor-pointer max-w-max"
-                >
+                <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight truncate cursor-pointer">
                   {String(folder.title) || folder.title}
                 </h1>
-
                 <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (!isEditing) startEditing();
-                  }}
-                  className="p-1.5 rounded-md text-zinc-500 hover:text-white hover:bg-zinc-800 transition-all flex sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0"
+                  onClick={(e) => { e.stopPropagation(); if (!isEditing) startEditing(); }}
+                  className="p-1 rounded text-zinc-600 hover:text-white hover:bg-zinc-800 transition-all sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0"
                 >
-                  <Pencil size={16} />
+                  <Pencil size={14} />
                 </button>
-
                 <button
                   onClick={moveFolderToTrash}
-                  className="p-1.5 rounded-md text-red-400 hover:text-white hover:bg-red-500 transition-all flex sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0"
+                  className="p-1 rounded text-red-400/70 hover:text-white hover:bg-red-500/20 transition-all sm:opacity-0 sm:group-hover:opacity-100 opacity-100 shrink-0"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={14} />
                 </button>
               </>
             )}
           </div>
-
-          <p className="text-[10px] text-zinc-500 font-bold tracking-widest uppercase mt-2">
-            FOLDER • {filesLength || 0} FILES
+          <p className="text-[10px] text-zinc-500 font-bold tracking-widest uppercase mt-1">
+            FOLDER · {filesLength || 0} FILES
           </p>
         </div>
       </div>
 
       <Button
         onClick={addNewFile}
-        className="bg-[#B794F4] hover:bg-[#9F7AEA] text-black font-bold py-2 px-4 rounded-lg flex items-center gap-x-2"
+        className="bg-[#B794F4] hover:bg-[#9F7AEA] text-black font-bold py-1.5 px-3 rounded-lg flex items-center gap-x-1.5 text-sm"
       >
-        <PlusIcon size={18} strokeWidth={3} />
-        <span>Add Files</span>
+        <PlusIcon size={16} strokeWidth={3} />
+        <span>Add File</span>
       </Button>
     </div>
   );

@@ -133,21 +133,17 @@ const FileRowItem = ({
   return (
     <div
       onClick={handleMouseClickInterception}
-      className="bg-[#161616] border border-white/5 p-4 rounded-xl flex items-center justify-between group transition-all hover:bg-[#1c1c1c] cursor-pointer select-none"
+      className="bg-[#111318] border border-white/5 p-3 rounded-xl flex items-center justify-between group transition-colors hover:bg-[#181820] cursor-pointer select-none"
     >
-      <div className="flex items-center gap-x-4 flex-1 min-w-0">
-        <div
-          className="w-10 h-10 bg-zinc-800 rounded flex items-center justify-center shrink-0"
-        >
-          <FileText size={20} className="text-zinc-400" />
+      <div className="flex items-center gap-x-3 flex-1 min-w-0">
+        <div className="w-8 h-8 bg-zinc-800/60 rounded-lg flex items-center justify-center shrink-0">
+          <FileText size={16} className="text-zinc-400" />
         </div>
         <div className="flex flex-col min-w-0 flex-1">
           {isEditing ? (
             <input
               ref={inputRef}
-              value={
-                typeof displayedTitle === "string" ? displayedTitle : file.title
-              }
+              value={typeof displayedTitle === "string" ? displayedTitle : file.title}
               readOnly={false}
               onClick={(e) => e.stopPropagation()}
               onDoubleClick={(e) => e.stopPropagation()}
@@ -155,38 +151,31 @@ const FileRowItem = ({
               onFocus={handleInputFocus}
               onChange={handleTitleChange}
               onKeyDown={handleKeyDown}
-              className="text-sm font-bold text-white bg-zinc-900 outline-hidden border border-purple-500/50 rounded px-2 py-0.5 w-full"
+              className="text-sm font-semibold text-white bg-zinc-900 outline-hidden border border-purple-500/50 rounded px-2 py-0.5 w-full"
             />
           ) : (
-            <span className="text-sm font-bold text-white italic truncate">
+            <span className="text-sm font-semibold text-white truncate">
               {highlightTitle(file.title)}
             </span>
           )}
-          <span
-            className="text-[10px] text-zinc-500 uppercase font-bold tracking-tight mt-1"
-          >
-            FILE CREATED AT: {new Date(file.createdAt).toLocaleDateString()}
+          <span className="text-[10px] text-zinc-600 uppercase font-bold tracking-tight mt-0.5">
+            {new Date(file.createdAt).toLocaleDateString()}
           </span>
         </div>
       </div>
 
-      <div className="flex items-center gap-x-2 flex-shrink-0 ml-3">
-        {/* To edit the title */}
+      <div className="flex items-center gap-x-1 flex-shrink-0 ml-2">
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            startEditing();
-          }}
-          className="p-1.5 rounded-md text-zinc-500 hover:text-white hover:bg-zinc-700 transition-all flex sm:opacity-0 sm:group-hover:opacity-100 opacity-100"
+          onClick={(e) => { e.stopPropagation(); startEditing(); }}
+          className="p-1 rounded text-zinc-600 hover:text-white hover:bg-zinc-700 transition-all sm:opacity-0 sm:group-hover:opacity-100 opacity-100"
         >
-          <Pencil size={14} />
+          <Pencil size={13} />
         </button>
-        {/* Trash */}
         <button
           onClick={handleMoveToTrash}
-          className="p-1.5 rounded-md text-zinc-500 hover:text-red-400 hover:bg-red-400/10 transition-all flex sm:opacity-0 sm:group-hover:opacity-100 opacity-100"
+          className="p-1 rounded text-zinc-600 hover:text-red-400 hover:bg-red-400/10 transition-all sm:opacity-0 sm:group-hover:opacity-100 opacity-100"
         >
-          <Trash2 size={14} />
+          <Trash2 size={13} />
         </button>
       </div>
     </div>
@@ -243,54 +232,46 @@ export const FolderFileList = ({
   };
 
   return (
-    <div className="flex flex-col gap-y-6">
+    <div className="flex flex-col gap-y-4">
       {/* Filter Bar */}
-      <div
-        className="flex flex-col sm:flex-row gap-3 sm:gap-x-4 items-stretch sm:items-center"
-      >
+      <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-600" />
           <input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search files in this folder..."
-            className="w-full bg-[#161616] border border-white/5 rounded-lg py-2 pl-10 pr-4 text-sm outline-hidden focus:border-purple-500/50"
+            placeholder="Search files..."
+            className="w-full bg-[#111318] border border-white/5 rounded-lg py-2 pl-9 pr-3 text-sm outline-hidden focus:border-purple-500/40 placeholder:text-zinc-600"
           />
         </div>
         <button
           onClick={toggleSort}
-          className="px-4 py-2 bg-[#161616] border border-white/5 rounded-lg text-sm font-medium flex items-center gap-x-2"
+          className="px-3 py-2 bg-[#111318] border border-white/5 rounded-lg text-xs font-medium flex items-center gap-x-1.5 text-zinc-400 hover:text-white transition-colors shrink-0"
         >
-          <ListFilter size={16} />
+          <ListFilter size={14} />
           {sortOrder === "recent" ? (
-            <>
-              <ArrowDown size={14} /> Recent
-            </>
+            <><ArrowDown size={12} /> Recent</>
           ) : (
-            <>
-              <ArrowUp size={14} /> Oldest
-            </>
+            <><ArrowUp size={12} /> Oldest</>
           )}
         </button>
       </div>
 
-      {/*File Count or No Results  */}
       {searchQuery && (
-        <div className="text-[12px] text-zinc-500">
+        <div className="text-[11px] text-zinc-600">
           {filteredFiles.length > 0
-            ? `Found ${filteredFiles.length} file${filteredFiles.length !== 1 ? "s" : ""}`
-            : `No such file exists`}
+            ? `${filteredFiles.length} file${filteredFiles.length !== 1 ? "s" : ""} found`
+            : "No matching files"}
         </div>
       )}
 
       {/* File List */}
       <div className="flex flex-col gap-y-3">
-        {/* Scrollable Container */}
         <div
           className={twMerge(
-            "flex flex-col gap-y-3 transition-all duration-300 ease-in-out custom-scrollbar",
+            "flex flex-col gap-y-2 transition-all duration-300",
             isExpanded
-              ? "max-h-[420px] overflow-y-auto p-4 bg-black/20 rounded-xl inner-shadow-inset border border-white/5"
+              ? "max-h-[400px] overflow-y-auto pr-1 custom-scrollbar"
               : "max-h-none overflow-hidden",
           )}
         >
@@ -305,27 +286,24 @@ export const FolderFileList = ({
               />
             ))
           ) : (
-            <div className="text-center py-8 text-zinc-500">
-              {searchQuery
-                ? "No files match your search"
-                : "No files in this folder yet."}
+            <div className="text-center py-6 text-zinc-600 text-xs">
+              {searchQuery ? "No files match your search" : "No files in this folder yet."}
             </div>
           )}
         </div>
 
-        {/* Show More Button - Only visible if there are more than 4 files */}
-        <div className="flex flex-col items-center mt-2">
+        <div className="flex flex-col items-center">
           {!isExpanded && remainingCount > 0 ? (
             <button
               onClick={() => setIsExpanded(true)}
-              className="w-full py-3 border-t border-dashed border-zinc-800 text-[11px] font-bold text-zinc-500 uppercase tracking-widest hover:text-white transition-colors"
+              className="w-full py-2.5 border-t border-dashed border-zinc-800 text-[10px] font-bold text-zinc-600 uppercase tracking-widest hover:text-zinc-400 transition-colors"
             >
-              Show More Files ({remainingCount})
+              Show {remainingCount} More
             </button>
           ) : isExpanded ? (
             <button
               onClick={() => setIsExpanded(false)}
-              className="text-[10px] text-zinc-600 hover:text-zinc-400 self-center uppercase font-bold tracking-widest mt-2"
+              className="text-[10px] text-zinc-700 hover:text-zinc-400 uppercase font-bold tracking-widest mt-1"
             >
               Show Less
             </button>

@@ -193,7 +193,7 @@ export const FileInsightsPanel = ({
 
   return (
     <div
-      className="w-full bg-[#080c0c] h-full p-4 sm:p-5 flex flex-col space-y-5 overflow-y-auto select-none custom-insights-scrollbar border-l border-white/5"
+      className="w-full bg-[#080c0c] h-full p-3 flex flex-col space-y-4 overflow-y-auto select-none custom-insights-scrollbar border-l border-white/5"
     >
       {/* Drawer header: close button, only relevant/visible below `lg` where the
             pannel is a slide-in drawer rather than a static column */}
@@ -216,7 +216,7 @@ export const FileInsightsPanel = ({
       {/* 1. Active Collaborative Users */}
       {activeUsers.length > 0 && (
         <div
-          className="flex flex-col text-left bg-[#141416]/40 border border-white/[0.02] rounded-2xl space-y-3 p-5 gap-y-1"
+          className="flex flex-col text-left bg-[#141416]/40 border border-white/[0.02] rounded-xl space-y-2 p-3 gap-y-1"
         >
           <div className="flex items-center justify-between">
             <SectionLabel>Action Now</SectionLabel>
@@ -282,16 +282,16 @@ export const FileInsightsPanel = ({
 
       {/* 3. Unified Flashcard Progress Container Box */}
       <div
-        className="bg-purple-900/10 border border-purple-500/20 rounded-2xl space-y-3 p-5 flex flex-col gap-y-4 items-center justify-center"
+        className="bg-purple-900/10 border border-purple-500/20 rounded-xl p-3 flex flex-col gap-y-2"
       >
-        <div className="flex items-center justify-center gap-x-2">
+        <div className="flex items-center gap-x-2">
           <span
             className="text-[10px] font-bold text-zinc-500 tracking-widest uppercase"
           >
             Flashcard Progress
           </span>
           <span
-            className="bg-purple-600 text-[10px] px-2 py-0.5 rounded font-bold text-zinc-300"
+            className="bg-purple-600 text-[10px] px-1.5 py-0.5 rounded font-bold text-zinc-300 leading-none"
           >
             CORE
           </span>
@@ -300,12 +300,12 @@ export const FileInsightsPanel = ({
           <>
             <button
               onClick={() => setSelectedSetId(flashcardSet._id)}
-              className="w-full rounded-xl border border-white/10 bg-white/5 p-3 space-y-3 text-left hover:bg-white/8 transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 space-y-2 text-left hover:bg-white/8 transition-colors"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p
-                    className="text-purple-100 font-medium text-[13px] leading-snug mt-0.5"
+                    className="text-purple-100 font-medium text-[12px] leading-snug"
                   >
                     {flashcardSet.title}
                   </p>
@@ -314,9 +314,9 @@ export const FileInsightsPanel = ({
                   </p>
                 </div>
                 <div
-                  className="flex-shrink-0 w-7 h-7 rounded-full bg-purple-600 hover:bg-purple-500 flex items-center justify-center transition-colors"
+                  className="flex-shrink-0 w-6 h-6 rounded-full bg-purple-600 hover:bg-purple-500 flex items-center justify-center transition-colors"
                 >
-                  <Play className="w-3 h-3 text-white fill-white" />
+                  <Play className="w-2.5 h-2.5 text-white fill-white" />
                 </div>
               </div>
               <div>
@@ -328,7 +328,7 @@ export const FileInsightsPanel = ({
                     {flashcardSet.mastery}%
                   </span>
                 </div>
-                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div className="h-1 rounded-full bg-white/10 overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 transition-all"
                     style={{ width: `${flashcardSet.mastery}%` }}
@@ -410,7 +410,7 @@ export const FileInsightsPanel = ({
 
       {/*4. Unified file statistics box */}
       <div
-        className="flex flex-col text-left gap-x-2.5 rounded-lg space-y-3 p-5 bg-[#0d0d0d] border border-white/5"
+        className="flex flex-col text-left gap-x-2.5 rounded-lg space-y-2 p-3 bg-[#0d0d0d] border border-white/5"
       >
         <SectionLabel>File Statistics</SectionLabel>
         <div className="grid grid-cols-2 gap-1">
