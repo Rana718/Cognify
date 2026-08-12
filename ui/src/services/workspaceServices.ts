@@ -18,6 +18,7 @@ import type {
   ActivityEvent,
   ActivityPagination,
 } from "@/components/workspace-view/acitivity-feed";
+import axios from "axios";
 import api from "@/lib/api/client";
 // import { ActivityEvent } from "@/components/workspace-view/activity-card";
 import type { Folder } from "@/model/folder.model";
@@ -171,7 +172,7 @@ export async function updateLogo(
 
 export async function fetchWorkspaceTermIndex(
   workspaceId: string,
-  signal: any,
+  signal: AbortSignal,
 ): Promise<{
   success: boolean;
   data?: any;
@@ -180,7 +181,7 @@ export async function fetchWorkspaceTermIndex(
   try {
     const relativePath = `/api/workspace/${workspaceId}/term-index`;
     const url = `${relativePath}`;
-    const { data } = await api.get(url, signal);
+    const { data } = await api.get(url, { signal });
     if (!data.success) {
       return {
         success: false,
@@ -192,6 +193,9 @@ export async function fetchWorkspaceTermIndex(
       data: data.data,
     };
   } catch (error: any) {
+    if (axios.isCancel(error)) {
+      return { success: false, message: "Request canceled" };
+    }
     console.error("Service error in fetching workspace term index:", error);
     return {
       success: false,

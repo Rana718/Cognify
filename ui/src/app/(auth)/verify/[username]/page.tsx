@@ -1,6 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axios, { type AxiosError } from "axios";
+import type { AxiosError } from "axios";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
+import api from "@/lib/api/client";
 import { verifySchema } from "@/schemas/verifySchema";
 import type { ApiResponse } from "@/types/api.interface";
 
@@ -36,7 +37,7 @@ const VerifyAccount = () => {
   const onSubmit = async (data: z.infer<typeof verifySchema>) => {
     setIsSubmitting(true);
     try {
-      const response = await axios.post(`/api/verify-code`, {
+      const response = await api.post(`/api/verify-code`, {
         username: params.username,
         code: data.code,
       });
@@ -48,7 +49,7 @@ const VerifyAccount = () => {
       router.replace("/sign-in");
     } catch (error) {
       console.error("Error in verifying user", error);
-      const axiosError = error as AxiosError<ApiResponse<any>>;
+      const axiosError = error as AxiosError<ApiResponse<unknown>>;
       const errorMessage = axiosError.response?.data.message;
       toast({
         title: "Sign up failed",

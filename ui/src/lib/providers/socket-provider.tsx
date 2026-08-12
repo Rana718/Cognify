@@ -12,11 +12,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import type { Socket } from "@/lib/socket/socket";
-import {
-  selectAuthStatus,
-  selectAuthToken,
-  selectUserId,
-} from "@/store/selectors/userSelector";
+import { selectAuthStatus, selectUserId } from "@/store/selectors/userSelector";
 import { getSocket } from "../socket/socket";
 
 // --- Context Definition ---
@@ -31,7 +27,6 @@ const SocketContext = createContext<{
 export function SocketProvider({ children }: { children: React.ReactNode }) {
   const currentUserId = useSelector(selectUserId);
   const authStatus = useSelector(selectAuthStatus);
-  const authToken = useSelector(selectAuthToken);
 
   // tracks the real-time status of the transport layer
   const [isConnected, setIsConnected] = useState(false);
@@ -44,20 +39,20 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
    */
   useEffect(() => {
     // Guard Clause: Prevent connection attempts for unauthenticated users
-    if (!authToken || authStatus !== "authenticated" || !currentUserId) return;
-    const socket = getSocket(authToken, currentUserId);
+    if (authStatus !== "authenticated" || !currentUserId) return;
+    const socket = getSocket(currentUserId);
 
     if (!socket) {
       console.warn("[Socket-provider] Socket initialization failed");
       return;
     }
 
-    socket.auth = { token: authToken, useId: currentUserId };
+    socket.auth = { useId: currentUserId };
 
     // --- Connection Handlers ---
     const onConnect = () => setIsConnected(true);
     const onDisconnect = () => setIsConnected(false);
-    const onError = (error: any) =>
+    const onError = (error: unknown) =>
       console.log("[Socket-Provider] connect error: ", error);
 
     socket.on("connect", () => {
@@ -79,7 +74,7 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       socket.off("disconnect", onDisconnect);
       socket.off("connect_error", onError);
     };
-  }, [authToken, authStatus, currentUserId]);
+  }, [authStatus, currentUserId]);
 
   /**
    * @memoized contextValue

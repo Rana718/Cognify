@@ -33,7 +33,6 @@ function decodeBinary(
 
 export class RealtimeClient {
   readonly url: string;
-  private token: string;
   private ws: WebSocket | null = null;
   private listeners = new Map<string, Set<Listener>>();
   private acks = new Map<string, AckFn>();
@@ -46,15 +45,13 @@ export class RealtimeClient {
   id: string | null = null;
   connected = false;
 
-  constructor(url: string, token: string) {
+  constructor(url: string) {
     this.url = url;
-    this.token = token;
     this.open();
   }
 
   private open() {
-    const target = `${this.url}?token=${encodeURIComponent(this.token)}`;
-    const ws = new WebSocket(target);
+    const ws = new WebSocket(this.url);
     ws.binaryType = "arraybuffer";
     this.ws = ws;
 
@@ -188,11 +185,11 @@ export class RealtimeClient {
   }
 
   set auth(value: Record<string, any>) {
-    if (value?.token) this.token = value.token;
+    void value;
   }
 
   get auth(): Record<string, any> {
-    return { token: this.token };
+    return {};
   }
 
   connect() {
@@ -201,10 +198,6 @@ export class RealtimeClient {
       this.open();
     }
     return this;
-  }
-
-  setToken(token: string) {
-    this.token = token;
   }
 
   disconnect() {
@@ -220,23 +213,22 @@ let currentUserId: string | null | undefined = null;
 
 function realtimeURL() {
   const base = process.env.NEXT_PUBLIC_REALTIME_URL ?? API_URL;
-  return base.replace(/^http/, "ws").replace(/\/$/, "") + "/ws";
+  return `${base.replace(/^http/, "ws").replace(/\/$/, "")}/ws`;
 }
 
-export function getSocket(token?: string, userId?: string) {
+export function getSocket(userId?: string) {
   if (typeof window === "undefined") return null;
-  if (!socket && (!token || !userId)) return null;
+  if (!socket && !userId) return null;
 
   if (!socket) {
-    if (!token || !userId) return null;
-    socket = new RealtimeClient(realtimeURL(), token);
+    if (!userId) return null;
+    socket = new RealtimeClient(realtimeURL());
     currentUserId = userId;
     return socket;
   }
 
-  if (userId && currentUserId !== userId && token) {
+  if (userId && currentUserId !== userId) {
     currentUserId = userId;
-    socket.setToken(token);
   }
   return socket;
 }

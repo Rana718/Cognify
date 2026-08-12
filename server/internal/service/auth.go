@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"log/slog"
 	"strings"
 	"time"
 
@@ -45,7 +46,7 @@ func NewAuthService(
 }
 
 type Session struct {
-	Token     string      `json:"accessToken"`
+	Token     string      `json:"-"`
 	ExpiresAt time.Time   `json:"expiresAt"`
 	User      *model.User `json:"user"`
 }
@@ -103,6 +104,14 @@ func (s *AuthService) Register(ctx context.Context, username, email, password st
 	}
 
 	if err := s.mail.SendVerification(email, username, code); err != nil {
+		if !s.cfg.IsProduction() {
+			slog.Warn("verification email delivery failed; use development verification code",
+				slog.String("email", email),
+				slog.String("verificationCode", code),
+				slog.String("error", err.Error()),
+			)
+			return nil
+		}
 		_, _ = s.unverified.DeleteMany(ctx, bson.M{"email": email})
 		return apperr.Internal(err, "Account not created. Failed to receive verification code from email")
 	}

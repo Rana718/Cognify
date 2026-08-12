@@ -67,6 +67,7 @@ type Services struct {
 	Stats     *service.StatsService
 	User      *service.UserService
 	PDF       *service.PDFService
+	Insights  *service.WorkspaceInsightsService
 }
 
 type Handlers struct {
@@ -79,6 +80,7 @@ type Handlers struct {
 	Collab    *handler.CollabHandler
 	PDF       *handler.PDFHandler
 	Socket    *handler.WebSocketHandler
+	Insights  *handler.WorkspaceInsightsHandler
 }
 
 func New(ctx context.Context, cfg *config.Config, log *slog.Logger) (*Container, error) {
@@ -152,11 +154,12 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger) (*Container,
 			Folders:    repos.Folders,
 			Workspaces: repos.Workspaces,
 		}, guard, usage, activity, ai, hub, log, cfg.FlashcardUseMock),
-		Collab: service.NewCollabService(repos.Workspaces, repos.Users, repos.Invitations, repos.Notify, guard, activity, hub, log),
-		Search: service.NewSearchService(repos.Workspaces, repos.Folders, repos.Files),
-		Stats:  service.NewStatsService(repos.Files, repos.Folders, repos.Sets, repos.Flashcards, repos.Progress, guard),
-		User:   service.NewUserService(repos.Users, repos.Workspaces, repos.Folders, repos.Files, repos.Images, repos.Feedback, media, mail, log),
-		PDF:    service.NewPDFService(repos.Folders, repos.Workspaces, repos.Files, guard, media, enqueuer, extractor, log),
+		Collab:   service.NewCollabService(repos.Workspaces, repos.Users, repos.Invitations, repos.Notify, guard, activity, hub, log),
+		Search:   service.NewSearchService(repos.Workspaces, repos.Folders, repos.Files),
+		Stats:    service.NewStatsService(repos.Files, repos.Folders, repos.Sets, repos.Flashcards, repos.Progress, guard),
+		User:     service.NewUserService(repos.Users, repos.Workspaces, repos.Folders, repos.Files, repos.Images, repos.Feedback, media, mail, log),
+		PDF:      service.NewPDFService(repos.Folders, repos.Workspaces, repos.Files, guard, media, enqueuer, extractor, log),
+		Insights: service.NewWorkspaceInsightsService(activity, repos.Activity, repos.Goals, repos.Workspaces, repos.Files, guard),
 	}
 
 	handlers := &Handlers{
@@ -169,6 +172,7 @@ func New(ctx context.Context, cfg *config.Config, log *slog.Logger) (*Container,
 		Collab:    handler.NewCollabHandler(services.Collab, services.Search, services.Stats, services.User, media),
 		PDF:       handler.NewPDFHandler(services.PDF),
 		Socket:    handler.NewWebSocketHandler(hub, cfg),
+		Insights:  handler.NewWorkspaceInsightsHandler(services.Insights),
 	}
 
 	c := &Container{

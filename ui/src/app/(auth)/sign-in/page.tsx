@@ -13,9 +13,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Code2, Globe, Loader2, Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
+import { isAxiosError } from "axios";
 import type * as z from "zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +31,6 @@ import { Footer } from "@/landing/components/Footer";
 import { API_URL } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { signInSchema } from "@/schemas/signInSchema";
-import { selectUserId } from "@/store/selectors/userSelector";
 
 const SignIn = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -45,18 +44,30 @@ const SignIn = () => {
       password: "",
     },
   });
-  const userId = useSelector(selectUserId);
+  useEffect(() => {
+    const oauthError = new URLSearchParams(window.location.search).get(
+      "oauth_error",
+    );
+    if (!oauthError) return;
+    toast({
+      title: "Social sign-in failed",
+      description: oauthError.replaceAll("_", " "),
+      variant: "destructive",
+    });
+    router.replace("/sign-in");
+  }, [router, toast]);
 
   const onSubmit = async (data: z.infer<typeof signInSchema>) => {
     try {
       setIsSubmitting(true);
       await login(data.identifier, data.password);
       router.replace("/dashboard");
-    } catch (error) {
-      console.warn("Error while login ", error);
+    } catch (error: unknown) {
       toast({
         title: "Login Error",
-        description: " Error while login",
+        description:
+          (isAxiosError(error) && error.response?.data?.message) ||
+          "Unable to sign in",
         variant: "destructive",
       });
     } finally {
@@ -66,7 +77,7 @@ const SignIn = () => {
 
   return (
     <main
-      className="relative min-h-screen bg-[#050A0A] flex flex-col items-center justify-start lg:justify-center pt-24 sm:pt-28 lg:pt-12 px-4 sm:px-8 lg:px-12 pb-0 overflow-y-auto lg:overflow-hidden"
+      className="relative min-h-screen bg-gradient-to-br from-[#03001a] via-[#0d0022] to-[#050A0A] flex flex-col items-center justify-start lg:justify-center pt-24 sm:pt-28 lg:pt-12 px-4 sm:px-8 lg:px-12 pb-0 overflow-y-auto lg:overflow-hidden"
     >
       {/* Brand Navigation - Top left anchor */}
       <div className="absolute top-8 left-8 sm:top-12 sm:left-12 z-[110]">
@@ -85,14 +96,11 @@ const SignIn = () => {
 
       {/* Background Decorative Layers */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        {/* Primary Mint Glow */}
-        <div className="absolute top-[-10%] left-[-10%] h-[600px] w-[600px] rounded-full bg-[#63FF9D] opacity-[0.08] blur-[120px] animate-pulse" />
+        {/* Animated gradient orbs */}
+        <div className="absolute top-[-20%] left-[-20%] h-[700px] w-[700px] rounded-full bg-purple-700 opacity-[0.15] blur-[140px] animate-ambient-float" />
+        <div className="absolute bottom-[-20%] right-[-20%] h-[600px] w-[600px] rounded-full bg-[#63FF9D] opacity-[0.1] blur-[130px] animate-ambient-pulse" />
+        <div className="absolute top-[30%] right-[20%] h-[400px] w-[400px] rounded-full bg-cyan-500 opacity-[0.08] blur-[120px] animate-ambient-connect" />
 
-        {/* Secondary Blue/Purple Glow for Depth */}
-        <div className="absolute bottom-[10%] right-[10%] h-[500px] w-[500px] rounded-full bg-blue-600 opacity-[0.05] blur-[150px] [animation-delay:2s] animate-pulse" />
-
-        {/* Subtly Grainy Texture Overlay */}
-        <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
       </div>
       {/* Background Decorative Blur */}
       <div className="absolute top-1/2 left-1/4 -z-10 h-[500px] w-[500px] rounded-full bg-[#63FF9D]/5 blur-[120px] animate-pulse" />
@@ -133,7 +141,7 @@ const SignIn = () => {
               >
                 {/* Identifier Field */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-gray-600 uppercase tracking-widest px-1">
+                  <label htmlFor="identifier" className="text-[10px] font-black text-gray-600 uppercase tracking-widest px-1">
                     Email Address
                   </label>
                   <FormField
@@ -144,9 +152,10 @@ const SignIn = () => {
                         <FormControl>
                           <Input
                             {...field}
-                            icon={<Mail size={16} className="text-gray-600" />}
+                            id="identifier"
+                            icon={<Mail size={16} className="text-gray-500" />}
                             placeholder="username or email"
-                            className="w-full bg-white/[0.03] border-white/10 rounded-2xl py-6 pl-12 pr-4 text-sm text-white focus-visible:ring-[#63FF9D]/50 transition-all placeholder:text-gray-700"
+                            className="w-full max-w-[420px] bg-white/[0.06] border-white/25 rounded-2xl py-7 pl-14 pr-6 text-base text-white focus-visible:ring-[#63FF9D]/50 focus-visible:border-[#63FF9D]/40 transition-all placeholder:text-gray-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.3)]"
                           />
                         </FormControl>
                         <FormMessage className="text-[10px] mt-1 ml-2 text-red-500 font-bold uppercase tracking-widest" />
@@ -158,7 +167,7 @@ const SignIn = () => {
                 {/* Password Field with Isolated Header */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center px-1 mb-2">
-                    <label className="text-[10px] font-black text-gray-600 uppercase tracking-widest">
+                    <label htmlFor="password" className="text-[10px] font-black text-gray-600 uppercase tracking-widest">
                       Password
                     </label>
                     <Link
@@ -177,10 +186,11 @@ const SignIn = () => {
                         <FormControl>
                           <Input
                             {...field}
+                            id="password"
                             type="password"
                             placeholder="password"
-                            icon={<Lock size={16} className="text-gray-600" />}
-                            className="w-full bg-white/[0.03] border-white/10 rounded-2xl py-6 pl-12 pr-4 text-sm text-white focus-visible:ring-[#63FF9D]/50 transition-all placeholder:text-gray-700"
+                            icon={<Lock size={16} className="text-gray-500" />}
+                            className="w-full max-w-[420px] bg-white/[0.06] border-white/25 rounded-2xl py-7 pl-14 pr-6 text-base text-white focus-visible:ring-[#63FF9D]/50 focus-visible:border-[#63FF9D]/40 transition-all placeholder:text-gray-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.3)]"
                           />
                         </FormControl>
                         <FormMessage className="text-[10px] mt-1 ml-2 text-red-500 font-bold uppercase tracking-widest" />
@@ -216,6 +226,7 @@ const SignIn = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <button
+                  type="button"
                   onClick={() => {
                     window.location.href = `${API_URL}/api/auth/oauth/google`;
                   }}
@@ -227,6 +238,7 @@ const SignIn = () => {
                   </span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     window.location.href = `${API_URL}/api/auth/oauth/github`;
                   }}

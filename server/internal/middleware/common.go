@@ -3,6 +3,7 @@ package middleware
 import (
 	"errors"
 	"log/slog"
+	"strings"
 
 	"live_server/internal/config"
 	"live_server/internal/pkg/apperr"
@@ -15,10 +16,20 @@ import (
 )
 
 func CORS(cfg *config.Config) fiber.Handler {
-	// AllowCredentials=true forbids the wildcard origin; list allowed origins explicitly.
-	origins := []string{cfg.AppURL}
-	if cfg.APIURL != cfg.AppURL {
-		origins = append(origins, cfg.APIURL)
+	// Credentialed CORS requires explicit origins. Merge APP_URL with the
+	// configured list so a deployment cannot accidentally omit its frontend.
+	origins := make([]string, 0, len(cfg.AllowedOrigins)+1)
+	seen := make(map[string]struct{}, len(cfg.AllowedOrigins)+1)
+	for _, origin := range append([]string{cfg.AppURL}, cfg.AllowedOrigins...) {
+		origin = strings.TrimRight(strings.TrimSpace(origin), "/")
+		if origin == "" {
+			continue
+		}
+		if _, exists := seen[origin]; exists {
+			continue
+		}
+		seen[origin] = struct{}{}
+		origins = append(origins, origin)
 	}
 	return cors.New(cors.Config{
 		AllowOrigins:     origins,

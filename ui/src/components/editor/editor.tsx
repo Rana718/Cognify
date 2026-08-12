@@ -29,6 +29,7 @@ import {
 // Yjs & Protocols
 import * as Y from "yjs";
 import { useBacklinks } from "@/hooks/intelligence/useBacklinks";
+import api from "@/lib/api/client";
 import { useSocket } from "@/lib/providers/socket-provider";
 import { selectCurrentFile } from "@/store/selectors/fileSelector";
 import { selectCurrentWorkspace } from "@/store/selectors/workspaceSelector";
@@ -65,6 +66,7 @@ const TextEditor: React.FC<TextEditorProps> = ({
 }) => {
    const { socket, isConnected } = useSocket();
    const isHydrated = useRef(false);
+   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
    const { toast } = useToast();
    const currentWorkspace = useSelector(selectCurrentWorkspace);
    const currentFile = useSelector(selectCurrentFile);
@@ -95,7 +97,7 @@ const TextEditor: React.FC<TextEditorProps> = ({
       (update: Uint8Array) => {
          // Yjs handles the math of merging this updates safely
          try {
-            Y.applyUpdate(doc, new Uint8Array(update));
+            Y.applyUpdate(doc, new Uint8Array(update), "remote");
          } catch (error) {
             console.error("[Editor] Remote update error: ", error);
          }
@@ -143,7 +145,7 @@ const TextEditor: React.FC<TextEditorProps> = ({
 
       // Emit local document changes (filtered to avoid re-emitting remote updates)
       const onDocUpdate = (update: Uint8Array, origin: any) => {
-         if (origin === "remote") return;
+         if (origin === "remote" || origin === "rehydration") return;
          socket.emit("file:update-raw", { fileId, update });
       };
 
@@ -298,10 +300,31 @@ const TextEditor: React.FC<TextEditorProps> = ({
       },
    });
 
-   editor.onChange(() => {
-      const phrase = getWordAtCursor(editor);
-      checkWordAtCursor(phrase);
-   });
+   useEffect(() => {
+      const unsubscribe = editor.onChange(() => {
+         const phrase = getWordAtCursor(editor);
+         checkWordAtCursor(phrase);
+
+         if (saveTimer.current) clearTimeout(saveTimer.current);
+         saveTimer.current = setTimeout(() => {
+            const fullState = Y.encodeStateAsUpdate(doc);
+            const plainText = editor.blocksToMarkdownLossy(editor.document);
+            void api
+               .put(`/api/file/${fileId}/content`, {
+                  update: Array.from(fullState),
+                  plainText,
+               })
+               .catch((error) => {
+                  console.error("[Editor] Failed to persist document:", error);
+               });
+         }, 750);
+      }, false);
+
+      return () => {
+         unsubscribe();
+         if (saveTimer.current) clearTimeout(saveTimer.current);
+      };
+   }, [checkWordAtCursor, doc, editor, fileId]);
    activeBacklink && (
       <div className="backlink-chip">
          <span>📎 Defined in:</span>

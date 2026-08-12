@@ -56,16 +56,15 @@ const FoldersDropdownList: React.FC<FoldersDropdownListProps> = ({
    * folders in *other* workspaces are updated.
    */
   const selectFolders = useMemo(makeSelectFolders, []);
-  const EMPTY_FOLDER: ReduxFolder[] = [];
-  const folders = useSelector((state: RootState) => {
-    // workspaceId ? selectFolders(state,workspaceId) : EMPTY_FOLDER
-    const workspace = state.folder.foldersByWorkspace[workspaceId];
-    if (!workspace) return EMPTY_FOLDER;
-    return workspace.allIds.map((id) => workspace.byId[id]);
-  });
+  const folders = useSelector((state: RootState) =>
+    selectFolders(state, workspaceId),
+  );
 
   // Defensive UI: Ensure users don't see deleted folders in the main navigation
-  const filteredFolder = folders.filter((folder) => !folder.inTrash);
+  const filteredFolder = useMemo(
+    () => folders.filter((folder) => !folder.inTrash),
+    [folders],
+  );
 
   // --- Hooks & Context ---
   const { createFolder } = useFolder();

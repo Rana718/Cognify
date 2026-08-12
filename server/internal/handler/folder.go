@@ -152,6 +152,35 @@ func (h *FileHandler) Get(c fiber.Ctx) error {
 	return response.Success(c, "Successfully fetched current file", file)
 }
 
+func (h *FileHandler) PersistContent(c fiber.Ctx) error {
+	userID, err := middleware.UserObjectID(c)
+	if err != nil {
+		return err
+	}
+	fileID, err := service.ObjectID(c.Params("fileId"), "fileId")
+	if err != nil {
+		return err
+	}
+	var body struct {
+		Update    []int  `json:"update"`
+		PlainText string `json:"plainText"`
+	}
+	if err := c.Bind().JSON(&body); err != nil || (len(body.Update) == 0 && body.PlainText == "") {
+		return apperr.BadRequest("Document update is required")
+	}
+	update := make([]byte, len(body.Update))
+	for i, value := range body.Update {
+		if value < 0 || value > 255 {
+			return apperr.BadRequest("Document update is invalid")
+		}
+		update[i] = byte(value)
+	}
+	if err := h.files.PersistContent(c.Context(), fileID, userID, update, body.PlainText); err != nil {
+		return err
+	}
+	return response.Success(c, "Document saved", nil)
+}
+
 func (h *FileHandler) Create(c fiber.Ctx) error {
 	userID, err := middleware.UserObjectID(c)
 	if err != nil {

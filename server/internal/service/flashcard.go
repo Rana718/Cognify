@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
+	"sort"
 	"strings"
 	"time"
 
@@ -11,6 +12,8 @@ import (
 	"live_server/internal/pkg/apperr"
 	"live_server/internal/pkg/flashcard"
 	"live_server/internal/pkg/gemini"
+	"live_server/internal/pkg/hash"
+	"live_server/internal/pkg/ydoc"
 	"live_server/internal/repository"
 	"live_server/internal/ws"
 
@@ -90,14 +93,6 @@ func (s *FlashcardService) Generate(ctx context.Context, req GenerateRequest) (*
 		return nil, apperr.Conflict("Flashcards already exist for this resource. Delete or regenerate instead.")
 	}
 
-	allowed, usage, err := s.usage.CheckAndIncrement(ctx, req.WorkspaceID)
-	if err != nil {
-		return nil, err
-	}
-	if !allowed {
-		return nil, apperr.Forbidden(monthlyLimitMessage(usage))
-	}
-
 	files, err := s.resourceFiles(ctx, req.ResourceID, req.ResourceType)
 	if err != nil {
 		return nil, err
@@ -109,7 +104,33 @@ func (s *FlashcardService) Generate(ctx context.Context, req GenerateRequest) (*
 	blocks, lookup := collectBlocks(files)
 	chunks := flashcard.ChunkBlocks(blocks, 12000)
 	if len(chunks) == 0 {
+		fileDiagnostics := make([]map[string]any, 0, len(files))
+		for _, file := range files {
+			fileDiagnostics = append(fileDiagnostics, map[string]any{
+				"fileId":          file.ID.Hex(),
+				"title":           file.Title,
+				"blockCount":      len(file.Blocks),
+				"blockOrderCount": len(file.BlockOrder),
+				"plainTextChars":  len(strings.TrimSpace(file.PlainText)),
+				"contentBytes":    len(file.ContentBinary),
+			})
+		}
+		s.log.Warn("flashcard source has no extractable content",
+			slog.String("workspaceId", req.WorkspaceID.Hex()),
+			slog.String("resourceId", req.ResourceID.Hex()),
+			slog.String("resourceType", string(req.ResourceType)),
+			slog.Int("fileCount", len(files)),
+			slog.Any("files", fileDiagnostics),
+		)
 		return nil, apperr.BadRequest("No content available to generate flashcards.")
+	}
+
+	allowed, usage, err := s.usage.CheckAndIncrement(ctx, req.WorkspaceID)
+	if err != nil {
+		return nil, err
+	}
+	if !allowed {
+		return nil, apperr.Forbidden(monthlyLimitMessage(usage))
 	}
 
 	generated := s.generateCards(ctx, req, chunks)
@@ -269,7 +290,17 @@ func collectBlocks(files []model.File) ([]flashcard.SourceBlock, map[string]bloc
 	lookup := map[string]blockRef{}
 
 	for _, file := range files {
-		for _, blockID := range file.BlockOrder {
+		order := file.BlockOrder
+		if len(order) == 0 && len(file.Blocks) > 0 {
+			order = make([]string, 0, len(file.Blocks))
+			for blockID := range file.Blocks {
+				order = append(order, blockID)
+			}
+			sort.Strings(order)
+		}
+
+		fileHadContent := false
+		for _, blockID := range order {
 			block, ok := file.Blocks[blockID]
 			if !ok {
 				continue
@@ -284,7 +315,44 @@ func collectBlocks(files []model.File) ([]flashcard.SourceBlock, map[string]bloc
 				Text:        text,
 				ContentHash: block.ContentHash,
 			})
+			fileHadContent = true
 			lookup[blockID] = blockRef{FileID: file.ID, UpdatedAt: block.UpdatedAt, ContentHash: block.ContentHash}
+		}
+
+		// Compatibility fallback for legacy/imported files that have derived text
+		// but no persisted block map/order yet.
+		if !fileHadContent && strings.TrimSpace(file.PlainText) != "" {
+			blockID := "file:" + file.ID.Hex()
+			blocks = append(blocks, flashcard.SourceBlock{
+				FileID: file.ID.Hex(), BlockID: blockID, Text: file.PlainText,
+				ContentHash: file.ContentHash,
+			})
+			lookup[blockID] = blockRef{FileID: file.ID, UpdatedAt: file.ContentLastModified, ContentHash: file.ContentHash}
+			fileHadContent = true
+		}
+
+		// Last-resort source for realtime documents whose derived fields have not
+		// been persisted yet (for example, a recently edited document).
+		if !fileHadContent && len(file.ContentBinary) > 0 {
+			extracted, err := ydoc.ExtractBlocks(file.ContentBinary)
+			if err != nil {
+				continue
+			}
+			for _, block := range extracted {
+				text := block.StructuredText
+				if strings.TrimSpace(text) == "" {
+					text = block.PlainText
+				}
+				if strings.TrimSpace(text) == "" {
+					continue
+				}
+				contentHash := hash.SHA256Hex(block.PlainText)[:16]
+				blocks = append(blocks, flashcard.SourceBlock{
+					FileID: file.ID.Hex(), BlockID: block.ID, Text: text,
+					ContentHash: contentHash,
+				})
+				lookup[block.ID] = blockRef{FileID: file.ID, UpdatedAt: block.UpdatedAt, ContentHash: contentHash}
+			}
 		}
 	}
 	return blocks, lookup

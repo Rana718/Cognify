@@ -19,7 +19,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { string } from "zod";
 import { fetchWorkspaceTermIndex } from "@/services/workspaceServices";
 
 // --- Types ---
@@ -74,12 +73,13 @@ export function useBacklinks(
         );
 
         if (!result.success) {
-          console.error(
-            "[useBacklinks] Failed to fetch workspace term index: ",
-            result,
-          );
+          if (result.message === "Request canceled") return;
+          console.warn("[useBacklinks] Term index unavailable:", result.message);
+          termIndexRef.current = new Map();
+          setTermIndexLoaded(true);
+          return;
         }
-        const termIndexData = result.data.termIndex as Record<
+        const termIndexData = (result.data?.termIndex ?? {}) as Record<
           string,
           BacklinkFile[]
         >;

@@ -9,7 +9,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import api, { readToken, writeToken } from "@/lib/api/client";
+import api from "@/lib/api/client";
 import type { User } from "@/model/user.model";
 
 type AuthState = {
@@ -41,7 +41,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    setToken(readToken());
     refresh();
   }, [refresh]);
 
@@ -55,8 +54,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     const session = data.data;
-    writeToken(session.accessToken);
-    setToken(session.accessToken);
     setUser(session.user);
     setIsLoading(false);
     return session.user as User;
@@ -66,7 +63,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await api.post("/api/auth/logout");
     } finally {
-      writeToken(null);
       setToken(null);
       setUser(null);
       router.push("/sign-in");

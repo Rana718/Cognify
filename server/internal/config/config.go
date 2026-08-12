@@ -25,13 +25,15 @@ type Config struct {
 	CookieSecure  bool
 	InternalToken string
 
-	AppURL string
-	APIURL string
+	AppURL         string
+	APIURL         string
+	AllowedOrigins []string
 
-	GithubID     string
-	GithubSecret string
-	GoogleID     string
-	GoogleSecret string
+	GithubID         string
+	GithubSecret     string
+	GoogleID         string
+	GoogleSecret     string
+	OAuthStateSecret string
 
 	SMTPHost   string
 	SMTPPort   int
@@ -75,11 +77,16 @@ func Load() (*Config, error) {
 
 		AppURL: env("APP_URL", "http://localhost:3000"),
 		APIURL: env("API_URL", "http://localhost:8080"),
+		AllowedOrigins: list("ALLOWED_ORIGINS", []string{
+			"http://localhost:3000",
+			"http://127.0.0.1:3000",
+		}),
 
-		GithubID:     env("GITHUB_ID", ""),
-		GithubSecret: env("GITHUB_SECRET", ""),
-		GoogleID:     env("GOOGLE_ID", ""),
-		GoogleSecret: env("GOOGLE_SECRET", ""),
+		GithubID:         env("GITHUB_ID", ""),
+		GithubSecret:     env("GITHUB_SECRET", ""),
+		GoogleID:         env("GOOGLE_ID", ""),
+		GoogleSecret:     env("GOOGLE_SECRET", ""),
+		OAuthStateSecret: env("OAUTH_STATE_SECRET", env("JWT_SECRET", "")),
 
 		SMTPHost:   env("SMTP_HOST", "smtp-relay.brevo.com"),
 		SMTPPort:   integer("SMTP_PORT", 587),

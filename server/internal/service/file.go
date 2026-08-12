@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"log/slog"
+	"strings"
 
 	"live_server/internal/model"
 	"live_server/internal/pkg/apperr"
@@ -335,6 +336,31 @@ func (s *FileService) PersistDoc(ctx context.Context, fileID bson.ObjectID, upda
 		s.afterContentChange(ctx, file, derived.ReadingTime)
 	}
 	return nil
+}
+
+func (s *FileService) PersistContent(ctx context.Context, fileID, userID bson.ObjectID, update []byte, plainText string) error {
+	file, err := s.files.FindByID(ctx, fileID)
+	if err != nil {
+		return err
+	}
+	if file.Workspace == nil {
+		return apperr.BadRequest("File is not attached to a workspace")
+	}
+	if _, err := s.guard.Workspace(ctx, *file.Workspace, userID); err != nil {
+		return err
+	}
+	if len(update) > 0 {
+		if err := s.PersistDoc(ctx, fileID, update); err != nil {
+			return err
+		}
+	}
+	plainText = strings.TrimSpace(plainText)
+	if plainText == "" {
+		return nil
+	}
+	return s.files.UpdateByID(ctx, fileID, bson.M{"$set": bson.M{
+		"plainText": plainText, "contentLastModified": now(), "lastUpdated": now(),
+	}})
 }
 
 type derivedContent struct {

@@ -5,17 +5,23 @@ import { cn } from "@/lib/utils";
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {
   icon?: React.ReactNode;
+  wrapperClassName?: string;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, icon, ...props }, ref) => {
+  ({ className, type, icon, wrapperClassName, ...props }, ref) => {
     return (
-      <div className="flex items-center gap-2 rounded-md  px-3 py-2 bg-zinc-900">
-        {icon && <span className=" text-gray-400">{icon}</span>}
+      <div
+        className={cn(
+          "flex items-center gap-3 rounded-2xl px-4 py-3 bg-white/[0.05] border border-white/20 w-full",
+          wrapperClassName,
+        )}
+      >
+        {icon && <span className="shrink-0 text-gray-400">{icon}</span>}
         <input
           type={type}
           className={cn(
-            `shadow-input placeholder-text-neutral-600 w-full border-none bg-transparent text-sm placeholder:text-neutral-400 focus:outline-hidden focus-visible:ring-0 text-white`,
+            "w-full min-w-0 border-none bg-transparent text-sm text-white placeholder:text-gray-500 focus:outline-none focus-visible:ring-0",
             className,
           )}
           ref={ref}

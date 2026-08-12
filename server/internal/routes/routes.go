@@ -96,6 +96,8 @@ func registerAuth(api fiber.Router, c *app.Container, optional fiber.Handler) {
 	group.Post("/login", h.Login)
 	group.Post("/logout", h.Logout)
 	group.Get("/session", optional, h.Session)
+	group.Get("/oauth/:provider", h.OAuthStart)
+	group.Get("/oauth/:provider/callback", h.OAuthCallback)
 }
 
 func registerWorkspace(api fiber.Router, c *app.Container, auth, internal fiber.Handler) {
@@ -107,6 +109,12 @@ func registerWorkspace(api fiber.Router, c *app.Container, auth, internal fiber.
 	api.Post("/workspace/:workspaceId", auth, h.Update)
 	api.Delete("/workspace/:workspaceId", auth, h.Delete)
 	api.Post("/workspace/:workspaceId/logo", auth, h.UpdateLogo)
+
+	insights := c.Handlers.Insights
+	api.Get("/workspace/:workspaceId/activity", auth, insights.Activity)
+	api.Get("/workspace/:workspaceId/research-graph", auth, insights.ResearchGraph)
+	api.Get("/workspace/:workspaceId/term-index", auth, insights.TermIndex)
+	api.Patch("/workspace/:workspaceId/goal", auth, insights.SaveGoal)
 
 	api.Post("/internal/workspaces/verify", internal, h.VerifyInternal)
 }
@@ -128,6 +136,7 @@ func registerFile(api fiber.Router, c *app.Container, auth fiber.Handler) {
 	api.Post("/file", auth, h.Create)
 	api.Get("/file/:fileId", h.Get)
 	api.Post("/file/:fileId", auth, h.Update)
+	api.Put("/file/:fileId/content", auth, h.PersistContent)
 	api.Delete("/file/:fileId", auth, h.Delete)
 
 	api.Post("/file/:fileId/blocks", auth, h.AddBlock)
